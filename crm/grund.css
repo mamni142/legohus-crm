@@ -1,0 +1,569 @@
+/* Legohus CRM – detaljer flyttade från Uperformance CRM (2026-10-28), i Legohus färger.
+   Antalsfälten (grund.js): egna runda − och + i rutans högerkant i stället för webbläsarens små pilar. */
+.antal-falt { position: relative; display: block; }
+.antal-falt > input { padding-right: 88px !important; -moz-appearance: textfield; appearance: textfield; font-variant-numeric: tabular-nums; }
+.antal-falt > input::-webkit-inner-spin-button, .antal-falt > input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.antal-knapp { position: absolute; top: 50%; display: grid; place-items: center; width: 32px; height: 32px; margin-top: -16px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--t-yta); color: var(--t-text); box-shadow: inset 0 0 0 1px rgb(var(--t-blaeck-rgb) / .1), 0 4px 10px -6px rgb(var(--t-skugga-rgb) / .35); cursor: pointer;
+  transition: background-color .2s, color .2s, box-shadow .2s, transform .2s var(--mjuk); }
+.antal-knapp[data-antal-steg="-1"] { right: 46px; }
+.antal-knapp[data-antal-steg="1"] { right: 8px; }
+.antal-knapp svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.antal-knapp:hover { background: var(--virke-ljus); color: var(--virke-djup); box-shadow: inset 0 0 0 1px rgb(var(--t-accent-djup-rgb) / .25); }
+.antal-knapp:active { transform: scale(.9); }
+@media (pointer: coarse) {
+  .antal-falt > input { padding-right: 100px !important; }
+  .antal-knapp { width: 40px; height: 40px; margin-top: -20px; }
+  .antal-knapp[data-antal-steg="-1"] { right: 50px; }
+  .antal-knapp[data-antal-steg="1"] { right: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .antal-knapp { transition: none; } }
+
+/* Linjeikonerna i stället för emoji (ikonbladet i index.html, flyttat från Uperformance CRM).
+   De ärver storleken från sin plats (1em) och ritas i den djupa virkesfärgen. */
+.emo-ik { display: inline-block; flex: none; width: 1.05em; height: 1.05em; vertical-align: -0.16em; overflow: visible;
+  fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; color: var(--virke-djup); }
+
+/* Säljtavlan (från Uperformance, i Legohus färger) -------------------------------------------
+   Flyttknappen på kortet: alltid synlig på pekskärmar, på dator när kortet hovras eller har fokus. */
+.aff__flytta { display: grid; place-items: center; flex: none; width: 30px; height: 30px; margin-left: 6px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--t-yta); color: var(--text-2); box-shadow: inset 0 0 0 1px rgb(var(--t-blaeck-rgb) / .1); cursor: pointer;
+  opacity: 0; transform: scale(.85); transition: opacity .2s, transform .25s var(--mjuk), background-color .2s, color .2s; }
+.aff__flytta svg { width: 15px; height: 15px; }
+.aff:hover .aff__flytta, .aff:focus-within .aff__flytta, .aff__flytta[aria-expanded="true"] { opacity: 1; transform: none; }
+.aff__flytta:hover { background: var(--virke-ljus); color: var(--virke-djup); }
+.aff__flytta:active { transform: scale(.9); }
+@media (pointer: coarse) { .aff__flytta { opacity: 1; transform: none; width: 36px; height: 36px; } }
+html.drar .aff__flytta { opacity: 0; }
+
+/* Flyttmenyn */
+.flyttmeny { position: fixed; z-index: 1000; display: grid; gap: 2px; min-width: 210px; padding: 6px; border-radius: 18px;
+  background: rgb(var(--t-glas-rgb) / .97); border: 1px solid rgb(var(--t-blaeck-rgb) / .08); color: var(--t-text);
+  -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: 0 1px 2px rgb(var(--t-skugga-rgb) / .05), 0 12px 24px -12px rgb(var(--t-skugga-rgb) / .18), 0 34px 70px -24px rgb(var(--t-skugga-varm-rgb) / .38);
+  animation: flyttmeny-in .28s var(--mjuk) both; transform-origin: top right; }
+@keyframes flyttmeny-in { from { opacity: 0; transform: translateY(-6px) scale(.97); } }
+.flyttmeny p { margin: 0; padding: 8px 12px 6px; font: 600 .7rem/1 var(--rubrik); letter-spacing: .12em; text-transform: uppercase; color: var(--text-3); }
+.flyttmeny button { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 8px 12px; border: 0; border-radius: 12px; background: none;
+  font: 500 .9rem/1.2 var(--sans); color: inherit; text-align: left; cursor: pointer; transition: background-color .15s; }
+.flyttmeny button:hover:not(:disabled), .flyttmeny button:focus-visible { background: var(--ben); outline: none; }
+.flyttmeny button:disabled { cursor: default; font-weight: 600; color: var(--virke-djup); background: var(--virke-ljus); }
+.flyttmeny button small { margin-left: auto; font-size: .72rem; font-weight: 600; color: var(--virke-djup); }
+.flyttmeny__prick { width: 10px; height: 10px; flex: none; border-radius: 50%; background: var(--f, var(--virke)); }
+.flyttmeny .flyttmeny__fara { margin-top: 4px; color: var(--rod); box-shadow: inset 0 1px 0 rgb(var(--t-blaeck-rgb) / .07); border-radius: 0 0 12px 12px; }
+.flyttmeny .flyttmeny__fara svg { width: 14px; height: 14px; }
+@media (max-width: 640px) { .flyttmeny button { min-height: 48px; font-size: 1rem; } }
+
+/* Stegbandet tar emot ett kort som dras */
+.stegband .stegband--mal { transform: translateY(-3px) scale(1.04); box-shadow: inset 0 0 0 2px var(--f, var(--virke)), 0 14px 26px -16px rgb(var(--t-skugga-varm-rgb) / .55); }
+@media (prefers-reduced-motion: reduce) { .flyttmeny { animation: none; } .aff__flytta { transition: none; } }
+
+/* Affärssidan (#/salj/<id>) – upplägget från Uperformance, i Legohus färger ------------------------- */
+.afhero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 34%); gap: 20px 28px; align-items: center; padding: clamp(22px, 3vw, 34px); overflow: hidden; }
+.afhero__text { min-width: 0; }
+.afhero h1 { margin: 8px 0 12px; font: 700 clamp(1.7rem, 1.1rem + 1.8vw, 2.6rem)/1.05 var(--rubrik); letter-spacing: -0.03em; text-wrap: balance; }
+.afhero__rad { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 0; font-size: .95rem; color: var(--text-2); }
+.afhero__rad a, .afhero__rad span { display: inline-flex; align-items: center; gap: 8px; color: inherit; text-decoration: none; }
+.afhero__rad a { font-weight: 600; color: var(--text); }
+.afhero__rad a:hover { color: var(--virke-djup); }
+.afhero__rad .i { width: 16px; height: 16px; }
+.afhero__bild { align-self: stretch; border-radius: 20px; overflow: hidden; box-shadow: 0 30px 50px -34px rgb(var(--t-skugga-varm-rgb) / .6); }
+.afhero__bild img { display: block; width: 100%; height: 100%; min-height: 170px; object-fit: cover; }
+.afhero__glas { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; container-type: inline-size; }
+.af-glas { display: grid; align-content: start; gap: 6px; min-width: 0; padding: 14px 16px; border-radius: 18px;
+  background: rgb(var(--t-glas-rgb) / .72); box-shadow: inset 0 0 0 1px rgb(var(--t-blaeck-rgb) / .06), 0 10px 22px -18px rgb(var(--t-skugga-varm-rgb) / .45);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.af-glas > small { font: 600 .72rem/1.2 var(--rubrik); letter-spacing: .04em; color: var(--text-3); }
+.af-glas__rad { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; }
+.af-glas__rad b { font: 700 clamp(1.15rem, .9rem + .8vw, 1.55rem)/1.1 var(--rubrik); letter-spacing: -0.02em; white-space: nowrap; }
+.af-glas__rad .i { width: 22px; height: 22px; color: var(--virke-djup); }
+.af-glas > span { font-size: .78rem; color: var(--text-3); }
+.af-ring { width: 46px; height: 46px; flex: none; transform: rotate(0deg); }
+.af-ring circle { fill: none; stroke-width: 5; }
+.af-ring__spar { stroke: rgb(var(--t-blaeck-rgb) / .08); }
+.af-ring__bage { stroke: var(--gron); stroke-linecap: round; transform: rotate(-90deg); transform-origin: 26px 26px; transition: stroke-dasharray .9s var(--mjuk); }
+.af-ring--lag .af-ring__bage { stroke: var(--virke); }
+.af-ring__grund { fill: var(--t-text) !important; stroke: var(--t-pa-kol-vit); stroke-width: 1.5 !important; }
+.af-dagar { display: flex; align-items: flex-end; gap: 3px; height: 22px; flex: none; }
+.af-dagar i { width: 3px; height: 12px; border-radius: 2px; background: rgb(var(--t-blaeck-rgb) / .1); }
+.af-dagar i.hog { height: 20px; }
+.af-dagar i.pa { background: var(--gron); }
+.af-dagar i.varm { background: var(--virke); }
+.af-stegare { margin: 14px 0 18px; }
+
+.af-rum { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 360px); gap: 18px; align-items: start; }
+.af-kol { display: grid; gap: 18px; min-width: 0; }
+.af-sida { position: sticky; top: 18px; }
+.af-kort { padding: 20px 22px; min-width: 0; }
+.af-kort h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font: 600 1.05rem/1.2 var(--rubrik); letter-spacing: -0.01em; }
+.af-kort h2 .emo-ik { width: 20px; height: 20px; padding: 7px; border-radius: 11px; background: var(--virke-ljus); box-sizing: content-box; }
+.af-tom { margin: 0 0 12px; color: var(--text-2); }
+
+.af-nasta { background: linear-gradient(160deg, var(--vx-fffdf8), var(--vx-fdf3e3)); box-shadow: var(--skugga), inset 0 0 0 1.5px rgb(var(--t-virke-rgb) / .55); }
+.af-nasta--varm { box-shadow: var(--skugga), inset 0 0 0 1.5px rgb(var(--t-rod-rgb) / .45); }
+.af-nasta > .etikett { margin: 0 0 12px; }
+.af-nasta__rad { display: flex; gap: 16px; align-items: flex-start; }
+.af-nasta__rad h2 { margin: 2px 0 6px; font-size: 1.25rem; }
+.af-nasta__rad p { margin: 0; color: var(--text-2); line-height: 1.55; }
+.af-nasta__ikon.emo-ik { width: 26px; height: 26px; flex: none; padding: 12px; border-radius: 16px; background: var(--t-yta); box-sizing: content-box; box-shadow: 0 10px 22px -14px rgb(var(--t-skugga-varm-rgb) / .6), inset 0 0 0 1px rgb(var(--t-virke-rgb) / .4); }
+.af-nasta__knappar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+.af-offert { margin: 0; }
+.af-hus { display: flex; gap: 16px; align-items: flex-start; }
+.af-hus img { width: 120px; aspect-ratio: 3 / 2; flex: none; object-fit: cover; border-radius: 14px; }
+.af-hus b { font: 600 1rem/1.2 var(--rubrik); }
+.af-hus small { display: block; margin-top: 2px; color: var(--text-3); font-size: .82rem; }
+.af-hus p { margin: 8px 0 0; color: var(--text-2); font-size: .92rem; line-height: 1.5; }
+.af-fakta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 16px 0 0; }
+.af-fakta div { padding: 10px 12px; border-radius: 14px; background: var(--ben); }
+.af-fakta dt { font: 600 .72rem/1.2 var(--rubrik); color: var(--text-3); }
+.af-fakta dd { margin: 4px 0 0; font-weight: 600; font-size: .9rem; }
+
+.af-kund { display: flex; align-items: center; gap: 12px; padding: 10px; margin: -10px -10px 8px; border-radius: 16px; color: inherit; text-decoration: none; transition: background-color .2s; }
+.af-kund:hover { background: var(--ben); }
+.af-kund > span:not(.avatar) { flex: 1; min-width: 0; display: grid; }
+.af-kund > .avatar { flex: none; }
+.af-kund b { font: 600 1rem/1.2 var(--rubrik); }
+.af-kund small { color: var(--text-3); font-size: .82rem; }
+.af-kund > .i { width: 16px; height: 16px; color: var(--text-3); }
+.af-kontakt { display: grid; gap: 6px; }
+.af-kontakt a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; color: var(--text); text-decoration: none; font-size: .92rem; overflow-wrap: anywhere; transition: background-color .2s; }
+.af-kontakt a:hover { background: var(--virke-ljus); }
+.af-kontakt .i { width: 16px; height: 16px; flex: none; color: var(--virke-djup); }
+.af-uppg { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.af-uppg li { display: flex; gap: 12px; align-items: flex-start; padding: 8px 4px; }
+.af-uppg__bock { width: 22px; height: 22px; flex: none; margin-top: 1px; padding: 0; border-radius: 50%; border: 1.5px solid rgb(var(--t-blaeck-rgb) / .2); background: var(--t-yta); cursor: pointer; transition: border-color .2s, background-color .2s, transform .15s; }
+.af-uppg__bock:hover { border-color: var(--gron); background: rgb(var(--t-gron-rgb) / .08); }
+.af-uppg__bock:active { transform: scale(.9); }
+.af-uppg span { display: grid; min-width: 0; }
+.af-uppg b { font-weight: 600; font-size: .92rem; }
+.af-uppg small { color: var(--text-3); font-size: .8rem; }
+.af-atgarder { display: grid; gap: 8px; }
+.af-atgarder .knapp { justify-content: flex-start; width: 100%; }
+
+@media (max-width: 1100px) {
+  .af-rum { grid-template-columns: minmax(0, 1fr); }
+  .af-sida { position: static; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .afhero__glas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .afhero { grid-template-columns: minmax(0, 1fr); }
+  .afhero__bild { order: -1; max-height: 200px; }
+  .af-fakta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .af-hus { flex-direction: column; }
+  .af-hus img { width: 100%; }
+  .af-nasta__knappar .knapp { flex: 1 1 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .af-ring__bage { transition: none; } }
+
+/* Jämna slut på affärssidan (balanseraAffar i vyer.js): kolumnerna sträcks och sista kortet växer */
+@media (min-width: 1101px) {
+  .af-rum[data-af-jamn] { align-items: stretch; }
+  .af-rum[data-af-jamn] .af-kol { display: flex; flex-direction: column; }
+  .af-rum[data-af-jamn] .af-sida { position: static; }
+  .af-rum[data-af-jamn] [data-af-sist] { flex: 1 1 auto; }
+}
+/* Huset i den smala sidokolumnen: faktan i två spalter och mindre bild */
+.af-sida .af-fakta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.af-sida .af-hus img { width: 96px; }
+
+/* Infälld meny som i Uperformance (2026-10-28): en egen räls 52 px till vänster – en mjuk list med en tunn linje,
+   knappen i mitten och den minimerade chatten under knappen. Innehållet börjar efter rälsen. Knappen och
+   chattikonen dras mjukt mot musen (grund.js). */
+@media (min-width: 1101px) {
+  html[data-sido-dold] body .vy { padding-left: calc(52px + var(--ram)); }
+  /* rälsens bakgrund, knappen och rälsen: se "Sidomenyn – låda, knapp, räls, docka" längst ned */
+}
+
+/* Sidorna slutar i höjd med menyn (2026-10-29): samma 12 px luft under sista kortet som under sidomenyn */
+@media (min-width: 1101px) {
+  .vy > :last-child, .vy > :last-child > .ao-band, .vy > :last-child > :last-child { margin-bottom: 0; }
+  .vy > .ao-tva:last-child > .ao-band { height: 100%; }
+}
+
+/* Sidomenyn tätare i steg (grund.js anpassaSido) så att alla val får plats utan Mer-knappen */
+html[data-sido-tat] .sido__lank { min-height: 35px; }
+html[data-sido-tat] .sido__lank .i { width: 29px; height: 29px; padding: 6px; }
+html[data-sido-tat] .sido__rubrik { margin-top: 7px; margin-bottom: 2px; }
+html[data-sido-tat] .sido__verktyg { margin-bottom: 8px; }
+html[data-sido-tat="2"] .sido__lank { min-height: 32px; }
+html[data-sido-tat="2"] .sido__rubrik { margin-top: 4px; margin-bottom: 1px; font-size: .58rem; }
+html[data-sido-tat="2"] .sido__logo { padding-top: 8px; padding-bottom: 8px; }
+html[data-sido-tat="3"] .sido__rubrik { display: none; }
+html[data-sido-tat="3"] .sido__lank { min-height: 30px; }
+
+/* Lättare sidomeny (2026-10-29): ikonerna utan rutor, lugnare text, det valda som en mjuk platta med en tunn
+   kopparlinje, platta räknare och rubriker utan streck – mindre klumpigt, mer luft */
+html body .sido .sido__lank { min-height: 38px; gap: 11px; padding: 0 10px 0 12px; border-radius: 12px; font: 500 .9rem/1.2 var(--sans); color: var(--text-2); letter-spacing: -0.005em; }
+html body .sido .sido__lank > .i { width: 18px; height: 18px; padding: 0; border-radius: 0; background: none; box-shadow: none; color: var(--text-3); transition: color .25s, transform .35s var(--studs); }
+html body .sido .sido__lank:hover { background: rgb(var(--t-glas-rgb) / .55); color: var(--t-text); }
+html body .sido .sido__lank:hover > .i { color: var(--virke-djup); box-shadow: none; transform: translateX(1px); }
+html body .sido .sido__lank:hover > span { transform: none; }
+html body .sido .sido__lank.aktiv { font-weight: 600; color: var(--t-text); background: none; }
+html body .sido .sido__lank.aktiv > .i { background: none; box-shadow: none; color: var(--virke-djup); }
+html body .sido .sido__markor { border-radius: 12px; background: var(--t-yta); box-shadow: 0 1px 0 rgb(var(--t-blaeck-rgb) / .04), 0 8px 20px -14px rgb(var(--t-accent-djup-rgb) / .55); }
+html body .sido .sido__markor::before { content: ""; position: absolute; left: 0; top: 9px; bottom: 9px; width: 3px; height: auto; border-radius: 0 3px 3px 0; background: linear-gradient(180deg, var(--virke-2), var(--virke-djup)); opacity: 1; transform: none; }
+html body .sido .sido__rubrik { margin: 14px 12px 4px; font: 600 .6rem/1 var(--rubrik); letter-spacing: .14em; color: var(--text-3); opacity: var(--vx-sido-rubrik-op); }
+html body .sido .sido__rubrik::before { display: none; }
+html body .sido .sido__bricka, html body .sido .sido__bricka--varm { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: rgb(var(--t-blaeck-rgb) / .06); box-shadow: none; font: 600 .68rem/20px var(--rubrik); color: var(--text-2); animation: none; }
+html body .sido .sido__bricka--varm { background: var(--virke-ljus); color: var(--virke-djup); }
+html body .sido .sido__lank.aktiv .sido__bricka { background: var(--virke-ljus); color: var(--virke-djup); }
+html body .sido .sido__konto .avatar { width: 22px; height: 22px; font-size: .5rem; }
+html body .sido .sido__konto .avatar .narvaro-prick { width: 7px; height: 7px; }
+html[data-sido-tat] body .sido .sido__lank { min-height: 34px; }
+html[data-sido-tat="2"] body .sido .sido__lank { min-height: 31px; }
+html[data-sido-tat] body .sido .sido__rubrik { margin: 9px 12px 3px; }
+html[data-sido-tat="2"] body .sido .sido__rubrik { margin: 6px 12px 2px; }
+
+/* Menyn rullar aldrig: rader som inte ryms ligger under Mer, i ett litet glaskort bredvid sidomenyn */
+.sido__nav [data-sido-dold] { display: none !important; }
+.sido__merknapp { width: 100%; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.sido__merknapp .sido__merantal { margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: rgb(var(--t-blaeck-rgb) / .06); font: 600 .66rem/20px var(--rubrik); text-align: center; color: var(--text-2); }
+.sido__merknapp--prick .sido__merantal { background: var(--vx-f6d9b3); color: var(--t-accent-djup); }
+.sido__merknapp[aria-expanded="true"] { background: var(--t-yta); box-shadow: 0 8px 18px -12px rgb(var(--t-skugga-djup-rgb) / .5); }
+.sido__merpop { position: fixed; z-index: 400; min-width: 220px; padding: 6px; border-radius: 18px; background: rgb(var(--t-yta-varm-rgb) / .92);
+  -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 24px 50px -24px rgb(var(--t-skugga-djup-rgb) / .55), 0 0 0 1px rgb(var(--t-virke-rgb) / .35);
+  transform-origin: left bottom; animation: merpop-in .28s cubic-bezier(.22, 1, .36, 1) both; }
+.sido__merpop.ut { animation: merpop-ut .18s ease both; }
+@keyframes merpop-in { from { opacity: 0; transform: translateX(-8px) scale(.96); } }
+@keyframes merpop-ut { to { opacity: 0; transform: translateX(-6px) scale(.97); } }
+.sido__merpop .sido__lank { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 38px; padding: 0 10px; border: 0; border-radius: 12px; background: none; font: 500 .9rem/1 var(--rubrik); color: var(--text); text-decoration: none; cursor: pointer; transition: background-color .2s; }
+.sido__merpop .sido__lank:hover { background: rgb(var(--t-virke-rgb) / .16); }
+.sido__merpop .sido__lank .i { width: 18px; height: 18px; flex: none; color: var(--text-2); }
+.sido__merpop .sido__bricka { margin-left: auto; }
+.sido__merrubrik { margin: 8px 10px 4px; font: 600 .6rem/1 var(--rubrik); letter-spacing: .14em; text-transform: uppercase; color: var(--text-3); }
+.sido__merrubrik:first-child { margin-top: 4px; }
+@media (prefers-reduced-motion: reduce) { .sido__merpop, .sido__merpop.ut { animation: none; } }
+
+/* Förklaringen vid hovring: ett litet mörkt kort med pil, tonar in mjukt (grund.js) */
+.ih-tips { position: fixed; z-index: 900; top: 0; left: 0; max-width: 280px; padding: 8px 11px; border-radius: 11px; background: rgb(var(--t-blaeck-rgb) / .94); color: var(--t-pa-kol); font: 500 .74rem/1.4 var(--brod, inherit); pointer-events: none; opacity: 0; box-shadow: 0 14px 30px -14px rgba(0, 0, 0, .55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: opacity .16s ease; will-change: transform, opacity; }
+.ih-tips.syns { opacity: 1; }
+/* Mörkt tema: bläcket är ljust där, så tipset får en upphöjd mörk yta med ljus text i stället för ljus platta med ljus text */
+:root[data-tema="mork"] .ih-tips { background: color-mix(in srgb, var(--t-yta) 86%, #fff); color: var(--t-text); box-shadow: 0 0 0 1px rgb(255 255 255 / .1), 0 14px 30px -12px rgb(0 0 0 / .7); }
+:root[data-tema="mork"] .ih-tips kbd { background: rgb(255 255 255 / .1); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16); color: var(--t-text); }
+.ih-tips b { display: block; margin-bottom: 1px; font: 600 .76rem/1.3 var(--rubrik); color: var(--t-kol-accent); }
+.ih-tips span { display: block; }
+.ih-tips::after { content: ""; position: absolute; left: var(--pil, 50%); bottom: -5px; width: 10px; height: 10px; margin-left: -5px; background: inherit; transform: rotate(45deg); border-radius: 2px; }
+.ih-tips.under::after { bottom: auto; top: -5px; }
+@media (prefers-reduced-motion: reduce) { .ih-tips { transition: none; } }
+
+.ih-tips kbd { display: inline-grid; place-items: center; min-width: 20px; height: 20px; margin-left: 8px; padding: 0 5px; border-radius: 6px; background: rgb(var(--t-glas-rgb) / .14); box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .35), inset 0 0 0 1px rgb(var(--t-glas-rgb) / .18); font: 600 .7rem/1 var(--rubrik); color: var(--t-pa-kol); vertical-align: middle; }
+.ih-tips span { display: flex; align-items: center; }
+
+/* Kontokortet i sidomenyn som Uperformance: statusprick framför Online, rund pil nedåt, enkla länkar och återställ */
+.sido .sido__fot .anv { align-items: center; }
+.sido .anv__status { display: flex; align-items: center; gap: 6px; }
+.sido .anv__status i { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--n); box-shadow: 0 0 6px var(--n); }
+.sido .anv__chevron { display: grid; place-items: center; flex: none; width: 30px; height: 30px; margin-left: auto; border-radius: 50%; background: var(--ben); box-shadow: inset 0 0 0 1px var(--kant); color: var(--text-2); transition: background-color .2s, color .2s, transform .3s var(--mjuk); }
+.sido .anv__chevron .i { width: 14px; height: 14px; }
+.sido .anv:hover .anv__chevron { background: var(--t-kol); color: var(--t-kol-accent); }
+html[data-konto-oppen] .sido .anv__chevron { transform: rotate(180deg); }
+.sido .sido__smalt { display: flex; align-items: center; gap: 4px; }
+.sido .sido__smalt > a, .sido .sido__smalt > button { flex: none; width: auto; padding: 8px 10px; border: 0; border-radius: 12px; background: transparent; box-shadow: none; }
+.sido .sido__smalt > a:hover, .sido .sido__smalt > button:hover { background: var(--ben); }
+.sido .sido__aterstall { margin-left: auto; display: grid; place-items: center; padding: 8px !important; color: var(--text-3); transition: transform .5s var(--mjuk), color .2s, background-color .2s; }
+.sido .sido__aterstall:hover { transform: rotate(-120deg); color: var(--text); }
+.sido .sido__aterstall.vill { color: var(--t-pa-kol-vit); background: var(--rod) !important; }
+.sido .sido__aterstall .i { margin: 0; }
+
+.sido .anv > span.anv__chevron { flex: 0 0 30px; width: 30px; height: 30px; min-width: 0; padding: 0; margin-left: 4px; }
+.sido .anv > span:nth-child(2) { flex: 1 1 auto; min-width: 0; }
+.sido .anv__status { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sido .sido__smalt { gap: 0; }
+.sido .sido__smalt > a, .sido .sido__smalt > button { padding: 8px 8px; }
+
+.sido .anv .anv__chevron .i { width: 14px !important; height: 14px !important; padding: 0 !important; margin: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; color: inherit !important; transform: none !important; }
+
+/* Kontokortet som Uperformance på alla skärmhöjder: kortet på egen rad, länkarna med text under, rund bild */
+.sido .sido__fot { grid-template-columns: minmax(0, 1fr) !important; gap: 6px; }
+.sido .anv { padding: 10px 10px 10px 10px !important; border-radius: 18px !important; }
+.sido .anv .avatar { width: 40px !important; height: 40px !important; border-radius: 50% !important; box-shadow: 0 0 0 2px var(--t-yta), 0 0 0 3.5px rgb(var(--t-koppar-rgb) / .35); }
+.sido .anv .avatar .narvaro-prick { width: 12px; height: 12px; right: -1px; bottom: -1px; }
+.sido .anv b { font-size: .92rem !important; }
+.sido .anv small { font-size: .74rem !important; }
+.sido .anv > span.anv__chevron { display: grid !important; }
+.sido .sido__smalt > a, .sido .sido__smalt > button { width: auto !important; height: auto !important; padding: 8px 8px !important; gap: 7px !important; font-size: .82rem !important; display: inline-flex !important; align-items: center; }
+.sido .sido__smalt > .sido__aterstall { margin-left: auto; padding: 8px !important; }
+@media (max-height: 740px) { .sido .anv { padding: 7px 8px !important; } .sido .anv .avatar { width: 34px !important; height: 34px !important; } .sido .sido__smalt > a, .sido .sido__smalt > button { padding: 6px 8px !important; } }
+.sido .sido__smalt > a, .sido .sido__smalt > button { font-weight: 600 !important; color: var(--text-2) !important; }
+.sido .sido__smalt > a:hover, .sido .sido__smalt > button:hover { color: var(--text) !important; }
+
+
+.sido__merantal:empty { display: none; }
+/* Toppraden: nästan ogenomskinlig med mjuk oskärpa, så att kortkanter inte syns igenom när man rullar */
+html body .topp { background: var(--vx-topp-95); -webkit-backdrop-filter: saturate(1.2) blur(16px); backdrop-filter: saturate(1.2) blur(16px); border-bottom-color: rgb(var(--t-blaeck-rgb) / .05); }
+/* Infälld meny på dator: toppen med Sök och Ny kommer fram, så att navigering (sökpaletten), sök och Ny finns kvar */
+@media (min-width: 1101px) {
+  html[data-sido-dold] body .topp { display: flex; position: relative; height: 64px; margin: var(--ram) var(--ram) 0 0; padding: 0 24px 0 calc(52px + var(--ram)); border-bottom: 0; background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  html[data-sido-dold] body .topp .proto { display: none; }
+}
+
+/* --- Skalet: designteamets rättelser 2026-10-29 -------------------------------------------------- */
+/* Sidbytet: den nya vyn tonar in kort efter att den gamla gått ut – ingen tom krämvit ruta däremellan */
+::view-transition-new(vy) { animation: vt-in .16s var(--ease-out, cubic-bezier(.23, 1, .32, 1)) both; }
+@keyframes vt-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-new(vy) { animation: none; } }
+
+/* 3D-lutningen syns också när kortet lyfts vid hovring (lyftet skrev tidigare över lutningen) */
+@media (hover: hover) and (pointer: fine) {
+  .kundkort[data-tilt]:hover, .kpi[data-tilt]:hover,
+  .hero .kpi[data-tilt]:hover, .puls .kpi[data-tilt]:hover {
+    transform: perspective(1100px) translateY(-3px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  }
+}
+
+/* Pekskärm: hovringslyften fastnar inte efter ett tryck – i stället en kort tryckkänsla */
+@media (hover: none) {
+  :is(.kpi, .kundkort, .kort[data-g], .dio, .kal__dag, .agk__dag, .lp-kal__dag, .aff, .knapp, .ikonknapp, .lista__rad, .nyval button, .tumme, .chf-ikon, .ch-ikonknapp, .toast__knapp):hover {
+    transform: none !important;
+  }
+  :is(.kpi, .kundkort, .kort[data-g], .dio, .aff, .knapp, .ikonknapp, .lista__rad, .nyval button, .chf-ikon):active {
+    transform: scale(.97) !important;
+    transition: transform .16s var(--ease-out, ease) !important;
+  }
+}
+
+/* Sökpaletten: rund stängknapp på pekskärmar i stället för esc och tangenthjälpen */
+.palett__stang { display: none; place-items: center; flex: none; width: 34px; height: 34px; margin-right: -6px; padding: 0; border: 0; border-radius: 50%;
+  background: rgb(var(--t-blaeck-rgb) / .05); color: var(--text-2); cursor: pointer; transition: background-color .2s ease, transform .16s var(--ease-out, ease); }
+.palett__stang:active { transform: scale(.94); }
+.palett__stang .i { width: 16px; height: 16px; }
+@media (hover: none) {
+  .palett__sok > kbd, .palett__fot { display: none; }
+  .palett__stang { display: grid; }
+}
+
+/* Tomma lägen: balanserade rader och ord som inte delas vid bindestreck */
+.tom p { text-wrap: balance; max-width: 34ch; margin-inline: auto; }
+.tom .knapp .i { width: 17px; height: 17px; color: inherit; }
+/* Fälten i ark har samma höjd, så att t.ex. Ort och Typ ligger i linje */
+.ark .falt input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), .ark .falt .valj-knapp { height: 44px; box-sizing: border-box; }
+
+/* Mer-arket (mobil): kontoraden överst, sidorna som ikonrutor i grupper, sekundära länkar i en rad längst ned */
+.mer-konto { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; border: 0; border-radius: 20px; background: var(--t-yta); text-align: left; cursor: pointer;
+  box-shadow: inset 0 0 0 1px var(--kant), 0 10px 24px -20px rgb(var(--t-skugga-varm-rgb) / .5); font: inherit; color: var(--text); transition: transform .16s var(--ease-out, ease); }
+.mer-konto:active { transform: scale(.98); }
+.mer-konto .avatar { position: relative; flex: none; }
+.mer-konto__text { flex: 1 1 auto; min-width: 0; display: grid; gap: 2px; }
+.mer-konto__text b { font: 600 .95rem/1.2 var(--rubrik); }
+.mer-konto__text small { color: var(--text-3); font-size: .78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mer-konto__byt { display: inline-flex; align-items: center; gap: 4px; flex: none; padding: 7px 10px; border-radius: 999px; background: var(--virke-ljus); color: var(--virke-djup); font: 600 .72rem/1 var(--rubrik); }
+.mer-konto__byt .i { width: 13px; height: 13px; transform: rotate(-90deg); }
+.mer-etikett { margin: 18px 4px 8px; }
+.mer-rutnat { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 10px; }
+.mer-ruta { position: relative; display: grid; justify-items: center; align-content: center; gap: 8px; min-height: 92px; padding: 12px 6px; border-radius: 20px; background: var(--t-yta); text-align: center;
+  color: var(--text); text-decoration: none; box-shadow: inset 0 0 0 1px var(--kant), 0 10px 24px -20px rgb(var(--t-skugga-varm-rgb) / .45); transition: transform .16s var(--ease-out, ease), box-shadow .2s ease; }
+.mer-ruta:active { transform: scale(.96); }
+.mer-ruta__ikon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px; background: var(--virke-ljus); color: var(--virke-djup); }
+.mer-ruta__ikon .i { width: 20px; height: 20px; }
+.mer-ruta__namn { font: 600 .78rem/1.2 var(--rubrik); }
+.mer-ruta__bricka { position: absolute; top: 8px; right: 10px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--virke); color: var(--t-pa-accent); font: 700 .62rem/18px var(--rubrik); font-style: normal; }
+.mer-ruta.aktiv { box-shadow: inset 0 0 0 1.5px rgb(var(--t-accent-rgb) / .6), 0 10px 24px -18px rgb(var(--t-accent-djup-rgb) / .6); }
+.mer-ruta.aktiv .mer-ruta__ikon { background: var(--sten, var(--t-sten-mitt)); color: var(--t-pa-kol); }
+.mer-fot { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 20px; }
+.mer-fot a, .mer-fot button { display: grid; justify-items: center; gap: 6px; padding: 10px 4px; border: 0; border-radius: 16px; background: rgb(var(--t-blaeck-rgb) / .04); color: var(--text-2);
+  font: 600 .72rem/1.2 var(--rubrik); text-decoration: none; cursor: pointer; transition: transform .16s var(--ease-out, ease), background-color .2s ease; }
+.mer-fot a:active, .mer-fot button:active { transform: scale(.96); }
+.mer-fot .i { width: 18px; height: 18px; }
+
+/* =====================================================================
+   Sidomenyn – låda, knapp, räls, docka (skalet, 2026-10-29)
+   Här står bara lägena (utfälld/infälld). Rörelsen mellan dem sköts helt av app.js (sattSido): en tid
+   (--glid .46s) och en kurva (--ease-drawer) för lådan, kanten med knappen, rälsen, ?-knappen, kontot,
+   toppraden och innehållet, och chatt.js för chattbubblan och dockan. Knappen har samma storlek med och
+   utan den dockade chatten, så att den aldrig hoppar när dockan dyker upp.
+   ===================================================================== */
+:root {
+  --z-dock: 35; --z-kant: 36; --z-slojan: 60; --z-ark: 61; --z-palett: 62; --z-mote: 150; --z-meny: 1000; --z-toast: 1100;
+}
+
+/* Rälsen (app.js rals()) – flyttad från app.js */
+.sido-rals { position: absolute; left: 6px; top: 14px; bottom: 14px; width: 40px; display: grid; grid-template-rows: minmax(0, 1fr) 52px minmax(0, 1fr); z-index: 1;
+  opacity: 0; visibility: hidden; pointer-events: none; }
+.sido-rals__halva { min-height: 0; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 0 2px; }
+.sido-rals__halva--upp > :first-child { margin-top: auto; }
+.sido-rals__halva::-webkit-scrollbar { display: none; }
+.sido-rals__delare { flex: none; width: 18px; height: 1px; margin: 5px 0; background: var(--vx-rals-delare); }
+.sido-rals a { position: relative; flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: var(--text-2, #5b544a); -webkit-tap-highlight-color: transparent;
+  transition: background-color .2s ease, color .2s ease, transform .16s var(--ease-out, ease); }
+.sido-rals a:hover, .sido-rals a:focus-visible { background: rgb(var(--t-glas-rgb) / .95); color: var(--text, var(--t-text)); }
+.sido-rals a:active { transform: scale(.92); }
+.sido-rals a.aktiv { background: var(--virke-ljus, var(--t-accent-ljus)); color: var(--virke-djup, var(--t-accent-djup)); }
+.sido-rals .i { width: 18px; height: 18px; }
+.sido-rals i { position: absolute; top: -2px; right: -3px; min-width: 15px; height: 15px; padding: 0 4px; border-radius: 8px; background: var(--virke, var(--t-accent-mellan)); color: var(--t-pa-kol-vit);
+  box-shadow: 0 0 0 2px var(--vx-fbf7f0); font: 600 9px/15px var(--rubrik, sans-serif); font-style: normal; text-align: center; }
+@media (max-height: 820px) { .sido-rals a { width: 30px; height: 30px; } .sido-rals .i { width: 16px; height: 16px; } .sido-rals__delare { margin: 3px 0; } }
+
+/* Kontot i toppraden (bara när menyn är infälld på dator) */
+.topp__konto { display: none; place-items: center; flex: none; width: 42px; height: 42px; margin-left: 4px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer;
+  transition: transform .16s var(--ease-out, ease); }
+.topp__konto .avatar { position: relative; width: 34px; height: 34px; border-radius: 50%; font-size: .72rem; box-shadow: 0 0 0 2px var(--t-yta), 0 0 0 3.5px rgb(var(--t-koppar-rgb) / .35); transition: box-shadow .2s ease; }
+.topp__konto .avatar .narvaro-prick { width: 10px; height: 10px; right: -1px; bottom: -1px; }
+.topp__konto:hover .avatar, .topp__konto:focus-visible .avatar { box-shadow: 0 0 0 2px var(--t-yta), 0 0 0 4px rgb(var(--t-accent-rgb) / .7); }
+.topp__konto:active { transform: scale(.94); }
+
+@media (min-width: 1101px) {
+  /* Rälsen syns när menyn är infälld – klickbar (kanten har pointer-events: none) */
+  html[data-sido-dold] .sido-rals { opacity: 1; visibility: visible; pointer-events: auto; transform: none; }
+
+  /* Rälsens bakgrund: en mjuk list med en tunn linje – tonar i takt med rälsen */
+  html body .sido-kant::after { content: ""; display: block; position: absolute; left: 6px; top: 0; bottom: 0; height: auto; margin: 0; width: 40px; z-index: -1; border-radius: 20px;
+    background: linear-gradient(180deg, rgb(var(--t-glas-rgb) / .7), rgb(var(--t-yta-varm-2-rgb) / .55)); box-shadow: inset 0 0 0 1px rgb(var(--t-blaeck-rgb) / .06), 0 20px 40px -30px rgb(var(--t-skugga-varm-rgb) / .45);
+    opacity: 0; animation: none; transform: none; pointer-events: none; }
+  html body .sido-kant::before { content: ""; display: block; position: absolute; left: 26px; top: 28px; bottom: 28px; height: auto; margin: 0; width: 1px;
+    background: linear-gradient(180deg, transparent, rgb(var(--t-accent-djup-rgb) / .22) 18%, rgb(var(--t-accent-djup-rgb) / .22) 82%, transparent); opacity: 0; animation: none; transform: none; pointer-events: none; }
+  html[data-sido-dold] body .sido-kant::after, html[data-sido-dold] body .sido-kant::before { opacity: 1; }
+
+  /* Knappen infälld: alltid 40 × 40 mitt på listen – samma mått med och utan den dockade chatten */
+  html[data-sido-dold] body .sido-kant .sido-knapp { left: 26px; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; }
+  html:not(.sido-glider) body .sido-knapp { transition: transform .16s var(--ease-out), box-shadow .25s var(--ease-out), background-color .2s ease, color .2s ease, border-color .2s ease, translate .2s var(--ease-out); }
+
+  /* Den dockade chatten tar plats under knappen: rälsens nedre halva börjar under dockan, så att ingen ikon
+     hamnar bakom den. Gäller redan när chattikonen finns, så att ikonerna inte flyttar sig när dockan landar. */
+  html[data-sido-dold] body:has(.chf-ikon, .chf-dock) .sido-rals__halva--ner { padding-top: 64px; }
+
+  html[data-sido-dold] .topp__konto { display: grid; }
+}
+@keyframes topp-tona { from { opacity: 0; } }
+
+/* Sidomenyn – glidningen (2026-10-29): medan html har klassen sido-glider spelar app.js och chatt.js upp hela
+   rörelsen med Web Animations (transform och opacitet, plus knappens egna små mått). CSS-övergångarna på
+   samma delar stängs av så länge, annars drar de åt eget håll, med egen tid eller med fördröjning (och inga
+   CSS-animationer hänger på glidningen längre). Menyns glasoskärpa slås av under glidningen (bakom den finns bara sidans bakgrund) så att
+   lådan inte behöver suddas om i varje bildruta. Med reducerad rörelse sätts klassen aldrig – då tvärtonar
+   app.js kort i stället. */
+@media (min-width: 1101px) {
+  :root { --glid: .46s; }
+  html.sido-glider :is(.app, .huvud, .vy, .sido, .sido-kant, .sido-knapp, .sido-knapp svg, .sido-rals, .sido-rals__halva, .sido-rals a, .ihg-knapp, .topp, .topp > *, .topp__konto .avatar),
+  html.sido-glider .sido-kant::before, html.sido-glider .sido-kant::after, html.sido-glider .sido-knapp::before {
+    transition: none !important; }
+  html.sido-glider :is(.sido, .sido-kant, .vy) { will-change: transform; }
+  html.sido-glider body .sido { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+}
+
+/* =====================================================================
+   Sidbyten (skalet, 2026-10-29): en mekanism i stället för två lager toning. Vyn tvärtonas kort
+   (utan oskärpa och utan att gruppen morfar höjd och läge), blocken gör en kort entré och sidan har
+   landat inom ungefär en halv sekund – ett CRM klickar man i hela dagen.
+   ===================================================================== */
+::view-transition-group(vy) { animation-duration: 0s; }
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(vy) { animation: vy-ut-kort .14s var(--ease-out) both; }
+  @keyframes vy-ut-kort { to { opacity: 0; transform: translateY(-4px); } }
+  html body .vy--in [data-in] { animation-duration: .36s; animation-delay: calc(min(var(--in, 0), 5) * 30ms); }
+  html body .vy--in [data-stagger] > * { animation-duration: .32s; animation-delay: calc(.03s + min(var(--in, 0), 4) * 30ms + min(var(--k, 0), 6) * 25ms); }
+  html body .vy--in .ord > span { animation-duration: .4s; animation-delay: calc(.02s + min(var(--o, 0), 5) * 30ms); }
+  html body .vy--in .rad-mask > span { animation-duration: .42s; animation-delay: calc(.04s + min(var(--o, 0), 5) * 40ms); }
+}
+
+/* Temabytet (rättningsrunda): sökfältets text och Ctrl K i token i stället för alfa på svart, i alla teman utom Original */
+:root[data-tema]:not([data-tema="original"]) .sido .sido__sok :is(span, kbd) { color: var(--t-text-3); }
+/* Halvgenomskinlig "ljus-3" (svart med alfa) blir för blek på mörkare bakgrunder (Bygg) – token i stället, utom i Original */
+:root[data-tema]:not([data-tema="original"]) :is(.kort--mork, .nbs, .mote) { --ljus-3: var(--t-text-3); }
+
+/* Rälsen renare (2026-10-29): bredare list (48 px) så att knapparna ryms med luft, ingen lodrät linje genom
+   ikonerna, lika avstånd ovanför och under menyknappen, och alla runda knappar i samma glasstil */
+@media (min-width: 1101px) {
+  html body .sido-kant::after { left: 2px; width: 48px; border-radius: calc(24px * var(--t-radie-k, 1)); }
+  html body .sido-kant::before, html[data-sido-dold] body .sido-kant::before { display: none; }
+  .sido-rals { grid-template-rows: minmax(0, 1fr) 64px minmax(0, 1fr); padding: 6px 0; }
+  .sido-rals__halva { gap: 4px; padding: 0; }
+  .sido-rals__delare { width: 16px; margin: 4px 0; border-radius: 1px; }
+  html[data-sido-dold] body:has(.chf-ikon, .chf-dock) .sido-rals__halva--ner, html[data-chatt-dockad] body .sido-rals__halva--ner { padding-top: 56px; }
+  html[data-sido-dold] body .sido-kant .sido-knapp { background: rgb(var(--t-glas-rgb) / .96); color: var(--t-accent-djup); border: 0;
+    box-shadow: inset 0 0 0 1px rgb(var(--t-koppar-rgb) / .3), 0 6px 14px -10px rgb(var(--t-accent-djup-rgb) / .55); }
+  html[data-sido-dold] body .sido-kant .sido-knapp::before, html[data-sido-dold] body .sido-kant .sido-knapp::after { display: none; }
+  html[data-sido-dold] body .sido-kant .sido-knapp:hover { box-shadow: inset 0 0 0 1px rgb(var(--t-accent-rgb) / .6), 0 8px 18px -10px rgb(var(--t-accent-djup-rgb) / .6); }
+}
+
+/* Symmetri (2026-10-29) ----------------------------------------------------------------------------------
+   Affärssidans hjälte: husbilden visas alltid hel (aldrig beskuren). Bilden bär själv hörn och skugga och får
+   samma maxhöjd som rutan (inherit tar Normal 180 px och mobilens 200 px), så rutan aldrig kapar den.
+   Nyckeltalens rader är lika höga som ringen (46 px), så talen och undertexterna står på samma linje.
+   Sidokolumnen på platta: ett ensamt sista kort (Åtgärder) tar hela bredden i stället för att lämna ett hål,
+   och dess knappar ställer sig då i rad. */
+.afhero__bild { align-self: center; border-radius: 0; overflow: visible; box-shadow: none; line-height: 0; }
+.afhero__bild img { width: auto; max-width: 100%; height: auto; min-height: 0; max-height: inherit; margin-left: auto; object-fit: contain;
+  border-radius: 20px; box-shadow: 0 30px 50px -34px rgb(var(--t-skugga-varm-rgb) / .6); }
+html:not([data-layout="minimal"]) .af-glas__rad { min-height: 46px; }
+@media (max-width: 1100px) {
+  .af-sida > :last-child:nth-child(odd):not(:first-child) { grid-column: 1 / -1; }
+  .af-sida > :last-child:nth-child(odd):not(:first-child) .af-atgarder { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+}
+/* Mobil: hjälten i en spalt i alla lägen (Normal satte annars två spalter, 95 + 180 px, även på 375) */
+@media (max-width: 720px) { .afhero__bild img { margin-inline: auto; } html[data-layout] body .afhero { grid-template-columns: minmax(0, 1fr); } }
+/* Symmetri (2026-10-29), sista rundan: ett kort i affärssidans sidokolumn som bara har rubrik och tomläge
+   (Att göra utan uppgifter) sträcks till grannkortets höjd – tomtexten står då mitt i ytan under rubriken
+   i stället för överst med ett stort hål under. Rubriken ligger kvar i linje med grannkortets rubrik. */
+.af-kort:has(> h2 + .af-tom:last-child) { display: flex; flex-direction: column; }
+.af-kort:has(> h2 + .af-tom:last-child) > .af-tom { margin: auto 0; padding-bottom: 14px; text-align: center; } /* 14 px = rubrikens marginal, så att texten står mitt i ytan under rubriken */
+
+
+/* Aviseringscentret (steg 11): klockan bredvid Sök i sidomenyn och före Ny i toppraden, räknaren för olästa,
+   panelen (ett vanligt ark) och toastens knappar (Ångra, Klar, +1 h). Bara tokens – fungerar i alla sex teman. */
+.ih-klocka { position: relative; flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 14px; background: rgb(var(--t-glas-rgb) / .85); box-shadow: inset 0 0 0 1px rgb(var(--t-blaeck-rgb) / .07), 0 10px 20px -18px rgb(var(--t-skugga-varm-rgb) / .55); color: var(--text-2); cursor: pointer; transition: box-shadow .3s ease, background-color .3s ease, color .2s ease; }
+.ih-klocka:hover { background: var(--t-yta); box-shadow: inset 0 0 0 1px rgb(var(--t-koppar-rgb) / .4), 0 12px 24px -18px rgb(var(--t-accent-djup-rgb) / .6); color: var(--text); }
+.ih-klocka:active { transform: scale(.94); }
+.ih-klocka .emo-ik { width: 18px; height: 18px; stroke-width: 1.9; }
+.ih-klocka__antal { position: absolute; top: -5px; right: -5px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px; background: var(--virke); box-shadow: 0 0 0 2px var(--t-yta); color: var(--t-pa-accent); font: 700 .66rem/19px var(--rubrik); font-style: normal; text-align: center; pointer-events: none; }
+.sido__verktyg:has(.ih-klocka) { gap: 6px; }
+/* Smal meny: Ctrl K-tangenten får ge plats åt klockan (kortkommandot står i tipset och i hjälpen) */
+@media (max-width: 1600px) { .sido__verktyg:has(.ih-klocka) .sido__sok kbd { display: none; } }
+.topp__klocka { display: contents; }
+.topp .ih-klocka { width: 42px; height: 42px; border-radius: 50%; }
+html[data-layout="minimal"] .topp .ih-klocka { width: 38px; height: 38px; }
+html[data-layout="minimal"] .sido .ih-klocka { width: 40px; height: 40px; }
+@media (max-width: 900px) { .topp .ih-klocka { width: 40px; height: 40px; margin-left: 2px; } }
+@media print { .ih-klocka { display: none !important; } }
+
+.avis-panel { display: grid; gap: 18px; }
+.avis-del { display: grid; gap: 6px; }
+.avis-del > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 28px; padding: 0 10px; }
+.avis-del h3 { display: flex; align-items: center; gap: 7px; margin: 0; font: 600 .8125rem/1.2 var(--rubrik); color: var(--text-2); }
+.avis-del h3 span { min-width: 20px; padding: 0 6px; border-radius: 999px; background: rgb(var(--t-blaeck-rgb) / .06); font: 600 .6875rem/20px var(--rubrik); text-align: center; color: var(--text-2); }
+.avis-lank { padding: 4px 0; border: 0; background: none; font: 500 .8125rem/1.2 var(--sans); color: var(--t-accent-text); cursor: pointer; transition: opacity .2s; }
+.avis-lank:hover { opacity: .75; }
+.avis-lista { display: grid; gap: 2px; }
+.avis-lista .lista__rad { position: relative; gap: 12px; padding: 10px; border: 0; border-radius: 14px; transition: background-color .2s; }
+.avis-lista .lista__rad:hover, .avis-lista .lista__rad:focus-within { background: rgb(var(--t-blaeck-rgb) / .04); }
+.avis-lista .avis__text { min-width: 0; flex: 1; }
+.avis-lista .avis__text b { display: block; overflow: hidden; font: 600 .9375rem/1.3 var(--rubrik); color: var(--text); text-overflow: ellipsis; white-space: nowrap; }
+.avis-lista .avis__text small { display: block; overflow: hidden; margin-top: 2px; font-size: .8125rem; line-height: 1.35; color: var(--text-2); text-overflow: ellipsis; white-space: nowrap; }
+.avis-lista .lista__rad:not(.avis--ny) .avis__text b { font-weight: 500; color: var(--text-2); }
+.avis-lista .avis--ny .avis__ikon::after { content: ""; position: absolute; top: -2px; right: -2px; width: 9px; height: 9px; border-radius: 50%; background: var(--virke); box-shadow: 0 0 0 2px var(--t-yta); }
+.avis__ikon { position: relative; flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; background: var(--virke-ljus); color: var(--virke-djup); }
+.avis__ikon .i, .avis__ikon .emo-ik { width: 17px; height: 17px; }
+.avis-lista .avis--paminnelse.avis--ny .avis__ikon { background: rgb(var(--t-rost-rgb) / .14); color: var(--t-rost-text); }
+.avis-lista .lista__rad:not(.avis--ny) .avis__ikon { background: rgb(var(--t-blaeck-rgb) / .05); color: var(--text-3); }
+.avis__antal { display: inline-block; min-width: 18px; padding: 0 5px; border-radius: 999px; background: rgb(var(--t-blaeck-rgb) / .07); font: 600 .7rem/18px var(--rubrik); text-align: center; color: var(--text-2); vertical-align: 1px; }
+.avis__hoger { flex: none; display: grid; justify-items: end; gap: 4px; }
+.avis__nar { font-size: .75rem; line-height: 1.2; color: var(--text-3); white-space: nowrap; }
+.avis__knappar { display: flex; align-items: center; gap: 4px; }
+.avis__knapp { display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 0 10px; border: 0; border-radius: 999px; background: rgb(var(--t-blaeck-rgb) / .06); font: 600 .75rem/1 var(--rubrik); color: var(--text); cursor: pointer; transition: background-color .2s, color .2s; }
+.avis__knapp .i { width: 13px; height: 13px; }
+.avis__knapp:hover { background: rgb(var(--t-blaeck-rgb) / .11); }
+.avis__knapp--klar { background: rgb(var(--t-gron-rgb) / .16); color: var(--t-gron-text-2); }
+.avis__knapp--klar:hover { background: var(--t-gron); color: #fff; }
+html body .avis-lista .avis__last { flex: none; width: 28px; height: 28px; }
+.avis-lista .avis__last .i { width: 13px; height: 13px; }
+.avis-lista .lista__rad:focus-visible, .avis-lista .avis__text:focus-visible { outline: 2px solid var(--virke); outline-offset: 2px; border-radius: 8px; }
+.avis-tom { display: flex; gap: 14px; align-items: flex-start; padding: 18px; border-radius: 16px; background: rgb(var(--t-blaeck-rgb) / .03); }
+.avis-tom p { margin: 0; display: grid; gap: 4px; color: var(--text-2); font-size: .875rem; line-height: 1.45; }
+.avis-tom b { color: var(--text); font: 600 .9375rem/1.3 var(--rubrik); }
+.avis-fot { display: flex; align-items: center; gap: 9px; padding: 12px 10px 0; border-top: 1px solid var(--kant); color: var(--text-3); font-size: .8125rem; line-height: 1.4; }
+.avis-fot p { flex: 1; min-width: 0; margin: 0; }
+.avis-fot > .i { flex: none; width: 15px; height: 15px; }
+@media (max-width: 520px) {
+  .avis-lista .lista__rad { flex-wrap: wrap; }
+  .avis-lista .avis__text { flex-basis: calc(100% - 48px); }
+  .avis__hoger { display: flex; flex: 1 1 100%; align-items: center; justify-content: space-between; padding-left: 48px; }
+}
+
+/* Toastens knappar: flera knappar (Klar, +1 h, Öppna) på en egen rad under texten; de andra är dämpade */
+button.toast__knapp { border: 0; cursor: pointer; font: 600 .75rem/1 var(--rubrik); }
+.toast--flera { flex-wrap: wrap; }
+.toast__knappar { display: flex; flex-wrap: wrap; gap: 6px; flex-basis: 100%; padding-left: 46px; }
+.toast__knapp--sek { background: rgb(var(--t-pa-sten-rgb) / .1); color: var(--krita); box-shadow: inset 0 0 0 1px rgb(var(--t-pa-sten-rgb) / .14); }
+.toast__knapp--sek:hover { background: rgb(var(--t-pa-sten-rgb) / .18); }
+.avis-lista a.avis__text { color: inherit; text-decoration: none; }

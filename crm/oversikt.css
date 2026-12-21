@@ -1,0 +1,228 @@
+/* Översikten: hjältens status, Nästa steg, nyckeltalen och listorna.
+   Laddas sist. Alla färger från temats tokens, så det gäller i alla teman. */
+
+/* Dagens läge: en lugn rad utan pillformer, så att Nästa steg blir tydligast */
+.hero .hero__lagen { gap: 6px 18px; margin: 16px 0 0; }
+.hero a.hero__lage { min-height: 24px; padding: 0; background: none; box-shadow: none; font-size: .8125rem; color: var(--text-2); }
+.hero a.hero__lage:hover { background: none; color: var(--t-text); transform: none; }
+.hero a.hero__lage .i { color: var(--text-3); }
+.hero a.hero__lage b { color: var(--t-text); }
+.hero__sena { margin-left: 3px; padding: 2px 8px; border-radius: 999px; background: rgb(var(--t-rost-rgb) / .16); font: 600 .75rem/1.2 var(--rubrik); color: var(--t-rost-text); }
+
+/* Nästa steg och skapa */
+.hero__handling { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 18px 0 20px; }
+.hero__nasta { display: inline-flex; align-items: center; gap: 9px; min-width: 0; max-width: 100%; min-height: 42px; padding: 0 16px 0 14px; border-radius: 999px; background: linear-gradient(160deg, var(--t-virke-2), var(--t-accent)); box-shadow: 0 10px 22px -12px rgb(var(--t-accent-rgb) / .8); font: 600 .875rem/1 var(--rubrik); color: var(--t-pa-accent); text-decoration: none; transition: transform .25s var(--mjuk), box-shadow .25s; }
+.hero__nasta span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.hero__nasta .i { flex: none; width: 16px; height: 16px; }
+.hero__nasta .i:last-child { transition: transform .25s var(--mjuk); }
+.hero__nasta:hover { transform: translateY(-1px); box-shadow: 0 14px 26px -12px rgb(var(--t-accent-rgb) / .95); }
+.hero__nasta:hover .i:last-child { transform: translateX(3px); }
+.hero .hero__snabb { align-items: center; gap: 4px; margin: 0; }
+.hero__snabb small { margin-right: 4px; font: 500 .75rem/1 var(--sans); color: var(--text-3); }
+.hero .hero__snabb button { position: relative; justify-content: center; width: 38px; min-height: 38px; padding: 0; border-radius: 50%; background: none; box-shadow: inset 0 0 0 1px rgb(var(--t-blaeck-rgb) / .1); animation: none; }
+.hero .hero__snabb button .i { width: 17px; height: 17px; padding: 0; border-radius: 0; background: none; color: var(--text-2); transition: color .2s; }
+.hero .hero__snabb button:hover { background: var(--t-yta); box-shadow: inset 0 0 0 1px rgb(var(--t-accent-rgb) / .55); transform: none; }
+.hero .hero__snabb button:hover .i { background: none; color: var(--t-accent-text); }
+.hero .hero__snabb button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Nyckeltalen: alla fyra kort har samma rader, grafiken står alltid längst ned */
+.hero .hero__kpi .kpi { grid-template-rows: auto auto auto minmax(18px, 1fr); align-content: start; gap: 5px; }
+.hero .kpi__etikett { min-height: 30px; }
+.hero .kpi__band, .hero .kpi__dagar { align-self: end; margin-top: 6px; }
+
+/* Korten på översikten: samma huvud och samma inre mått */
+html body .oversikt .kort__huvud { min-height: 0; padding: 18px 20px 10px; }
+html body .oversikt .kort__huvud h2 { gap: 10px; font-size: 1.0625rem; }
+html body .oversikt .kort__huvud .kort__ikon { width: 32px; height: 32px; border-radius: 10px; }
+
+/* Raderna i kortet är platta: ingen ruta i rutan, hovring är en mjuk yta */
+html body .oversikt .ov-forfr .lista { display: grid; gap: 2px; padding: 0 10px 10px; }
+html body .oversikt .ov-forfr .lista__rad { padding: 9px 10px; border: 0; border-radius: 14px; }
+html body .oversikt .ov-forfr .lista__rad:hover,
+html body .oversikt .fokus__rad:hover,
+html body .oversikt .ov-uppg .uppg:hover { background: rgb(var(--t-blaeck-rgb) / .045); box-shadow: none; transform: none; }
+html body .oversikt .fokus { gap: 2px; padding: 0 10px 10px; }
+html body .oversikt .fokus__rad { padding: 9px 10px; background: none; box-shadow: none; border-radius: 14px; }
+html body .oversikt .fokus__ikon { width: 34px; height: 34px; border-radius: 11px; }
+html body .oversikt .fokus__rad em { background: none; box-shadow: inset 0 0 0 1px rgb(var(--t-blaeck-rgb) / .12); color: var(--t-text); }
+html body .oversikt .fokus__rad:hover em { background: var(--t-accent); box-shadow: none; color: var(--t-pa-accent); }
+
+html body .oversikt .ov-uppg .kort__kropp { padding: 0 10px 10px; }
+html body .oversikt .ov-uppg .uppglista { display: grid; gap: 2px; }
+html body .oversikt .ov-uppg .uppg { gap: 10px; padding: 8px 10px; background: none; box-shadow: none; border-radius: 14px; }
+html body .oversikt .ov-uppg .uppg__typ { display: none; }
+html body .oversikt .ov-uppg .uppg__bock { width: 22px; height: 22px; border-radius: 7px; background: none; }
+html body .oversikt .ov-uppg .uppg__text { min-width: 0; }
+html body .oversikt .ov-uppg .uppg__text b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+@media (max-width: 720px) {
+  .hero__nasta { flex: 1 1 100%; justify-content: center; }
+}
+
+/* Kundmötet: Förbered mötet och kolumnen bredvid. Samma platta rader och lugna val som på översikten */
+.vy form > .forhand__tom { display: flex; align-items: flex-start; gap: 8px; margin: -6px 0 0; padding: 0; background: none; box-shadow: none; font-size: .8125rem; line-height: 1.4; color: var(--text-3); }
+.vy form > .forhand__tom .emo-ik, .vy form > .forhand__tom .i { width: 15px; height: 15px; margin-top: 1px; }
+.vy form > .forhand__tom > span { display: contents; }
+
+/* Upplägg: ett segmentreglage i stället för tre kort */
+.vy .upplagg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; padding: 4px; border-radius: 16px; background: rgb(var(--t-blaeck-rgb) / .05); }
+.vy .upplagg__val { display: grid; justify-items: center; gap: 3px; min-height: 0; padding: 9px 6px; border: 0; border-radius: 12px; background: none; box-shadow: none; text-align: center; transition: background-color .2s, color .2s; }
+.vy .upplagg__val:hover { background: rgb(var(--t-blaeck-rgb) / .04); box-shadow: none; }
+.vy .upplagg__val.vald { background: var(--t-yta); box-shadow: 0 2px 8px -3px rgb(var(--t-skugga-rgb) / .45); }
+.vy .upplagg__emoji { display: none; }
+.vy .upplagg__val b { font: 600 .875rem/1.2 var(--rubrik); color: var(--t-text); }
+.vy .upplagg__val small { font-size: .75rem; line-height: 1.2; color: var(--text-3); }
+.vy .upplagg__val.vald small { color: var(--text-2); }
+
+/* Bilderna: valda är klara och rena, ovalda tonas ned. Bocken bär valet, inte en ram runt varje kort */
+html body .vy .agenda__kort, html body .vy .agenda__kort.med { padding: 6px 6px 8px; border: 0; border-radius: 16px; background: rgb(var(--t-blaeck-rgb) / .03); box-shadow: none; }
+html body .vy .agenda__kort:hover { background: rgb(var(--t-blaeck-rgb) / .07); box-shadow: none; }
+html body .vy .agenda__kort:has(input:focus-visible) { outline: 2px solid var(--virke); outline-offset: 2px; }
+html body .vy .agenda__kort:not(.med):not(.agenda__kort--saknas) img { filter: saturate(.25) brightness(.8); opacity: .7; }
+html body .vy .agenda__kort:not(.med) .agenda__text b { color: var(--text-3); }
+html body .vy .agenda__text { grid-template-rows: auto auto; gap: 2px; min-height: 0; padding: 7px 4px 0; }
+html body .vy .agenda__text b { overflow: hidden; font-size: .8125rem; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
+html body .vy .agenda__text small { align-self: start; font-size: .72rem; }
+html body .vy .agenda__nr { width: 22px; height: 22px; border-radius: 7px; font-size: .72rem; }
+html body .vy .agenda__bock { width: 22px; height: 22px; }
+
+/* Kommande möten: knapparna på samma rad som rubriken, raderna platta */
+.komm .kort__huvud { flex-wrap: nowrap; }
+.komm .kort__huvud h2 { min-width: 0; white-space: nowrap; }
+.komm__vm { flex: none; flex-wrap: nowrap; }
+.komm__lista { gap: 2px; margin: 0 -10px; }
+html body .komm__lista li { padding: 8px 10px; background: none; box-shadow: none; border-radius: 14px; transition: background-color .2s; }
+html body .komm__lista li:hover { background: rgb(var(--t-blaeck-rgb) / .045); }
+.komm__datum { height: 44px; border-radius: 12px; }
+html body .vy .agenda__text { align-content: start; height: auto; }
+html body .vy .agenda__text small { margin-top: 0; }
+html body .vy .agenda__text b { display: block; min-height: 0; }
+html body .avis-lista button.ch-ruta.avis__last:not(.lp-saker):not([data-saker]) { width: 28px; height: 28px; min-width: 28px; min-height: 28px; }
+@media (max-width: 520px) {
+  .vy .upplagg__val { padding: 8px 2px; }
+  .vy .upplagg__val b { font-size: .8125rem; white-space: nowrap; }
+  .vy .upplagg__val small { font-size: .6875rem; white-space: nowrap; }
+}
+
+/* Kundmötet utan vald affär: Tidigare möten ligger i full bredd under spalterna, så att vänsterkortet
+   aldrig blir tomt när det finns många möten. Logga mötet tar höjden i högerspalten, knapparna står längst ned */
+@media (min-width: 1101px) {
+  html body .rutnat--mote:not(:has(.forhand)) > .kort { grid-row: 1 / 3; display: flex; flex-direction: column; }
+  html body .rutnat--mote:not(:has(.forhand)) > .kort > .formular { display: flex; flex: 1; flex-direction: column; }
+  html body .rutnat--mote:not(:has(.forhand)) > .kort .formular__knappar { margin-top: auto; }
+  html body .rutnat--mote:not(:has(.forhand)) > .rutnat > .kort:nth-child(3) { grid-column: 1 / -1; grid-row: 3; }
+  html body .rutnat--mote:not(:has(.forhand)) > .rutnat > .kort:nth-child(3) .tidigare { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; }
+}
+
+/* Mötets gång: bandet visar fördelningen, listan säger vad som händer när */
+.moteplan { display: grid; gap: 8px; margin-top: 4px; padding: 12px 14px; border-radius: 16px; background: rgb(var(--t-blaeck-rgb) / .03); }
+.moteplan--tom { font-size: .8125rem; color: var(--text-3); }
+.moteplan header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.moteplan header b { font: 600 .875rem/1.2 var(--rubrik); color: var(--t-text); }
+.moteplan header span { display: inline-flex; align-items: center; gap: 5px; font-size: .8125rem; color: var(--text-2); }
+.moteplan header .emo-ik, .moteplan header .i { width: 14px; height: 14px; }
+.moteplan__band { display: flex; gap: 3px; }
+.moteplan__band i { min-width: 6px; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--t-accent) 70%, var(--t-yta)); transition: background-color .2s; }
+.moteplan__band i:nth-child(even) { background: color-mix(in srgb, var(--t-accent) 38%, var(--t-yta)); }
+.moteplan__band i:hover { background: var(--t-accent); }
+.moteplan__lista { columns: 2 200px; column-gap: 24px; margin: 2px 0 0; padding: 0; list-style: none; }
+.moteplan__lista li { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 8px; padding: 2px 0; break-inside: avoid; font-size: .8125rem; line-height: 1.35; }
+.moteplan__lista small { font-size: .75rem; font-variant-numeric: tabular-nums; color: var(--text-3); white-space: nowrap; }
+.moteplan__lista span { overflow: hidden; color: var(--t-text); text-overflow: ellipsis; white-space: nowrap; }
+
+/* Hälsningen: stor och varm. Namnet får temats färg och en handritad linje som ritas fram när sidan öppnas,
+   ett varmt ljus tonar in bakom. Allt spelas en gång vid sidbyte, inget rör sig efteråt */
+html body .hero .hero__ord { position: relative; }
+html body .hero .hero__ord::before { content: ""; position: absolute; z-index: -1; left: -14%; top: -22%; width: 92%; height: 62%; border-radius: 50%; background: radial-gradient(closest-side, rgb(var(--t-accent-rgb) / .2), rgb(var(--t-accent-rgb) / 0)); pointer-events: none; }
+html body .hero .hero__datum { gap: 0; margin: 0 0 10px; font: 500 .9375rem/1.3 var(--sans); letter-spacing: 0; text-transform: none; color: var(--text-3); }
+html body .hero .hero__datum i { display: none; }
+html body .hero .hero__titel { display: flex; flex-wrap: wrap; column-gap: .26em; font-size: clamp(2.4rem, 1.2rem + 2.6vw, 3.5rem); font-weight: 500; line-height: 1.08; letter-spacing: -.03em; color: var(--t-text); }
+html body .hero .hero__titel .rad-mask { padding-bottom: .2em; margin-bottom: -.2em; white-space: nowrap; }
+html body .hero .hero__titel em { position: relative; display: inline-block; font-weight: 700; background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important; -webkit-text-fill-color: currentColor; color: var(--t-accent-text, var(--virke-djup)); animation: none; }
+.hero__krull { position: absolute; left: 0; right: 0; bottom: -.1em; width: 100%; height: .16em; overflow: visible; fill: none; stroke: var(--t-accent, var(--virke)); stroke-width: 5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.hero__krull path { vector-effect: non-scaling-stroke; }
+html body .hero .hero__text { margin: 20px 0 0; font-size: 1.0625rem; }
+html body .hero .hero__text b { font-weight: 600; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .vy--in .hero__krull path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: krull-rita .85s cubic-bezier(.3, .6, .2, 1) .5s forwards; }
+  .vy--in .hero .hero__ord::before { animation: halsning-ljus 1.6s ease-out .1s backwards; }
+  .vy--in .hero :is(.hero__datum, .hero__text, .hero__lagen, .hero__handling, .hero__kpi) { animation: halsning-upp .6s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .vy--in .hero .hero__datum { animation-delay: .05s; }
+  .vy--in .hero .hero__text { animation-delay: .32s; }
+  .vy--in .hero .hero__lagen { animation-delay: .4s; }
+  .vy--in .hero .hero__handling { animation-delay: .48s; }
+  .vy--in .hero .hero__kpi { animation-delay: .56s; }
+}
+@keyframes krull-rita { to { stroke-dashoffset: 0; } }
+@keyframes halsning-ljus { from { opacity: 0; transform: scale(.8); } }
+@keyframes halsning-upp { from { opacity: 0; transform: translateY(14px); } }
+
+/* Infälld meny: sök, ny, menyknappen och chatten är samma knapp – samma färg, ram, glöd och hovring */
+@media (min-width: 1101px) {
+  html[data-sido-dold] body .topp .sok,
+  html[data-sido-dold] body .topp > .knapp,
+  html[data-sido-dold] body .sido-kant .sido-knapp,
+  html[data-sido-dold] body .chf-ikon[data-i-docka] {
+    background: var(--t-accent-ljus, var(--virke-ljus)) !important; color: var(--t-accent-djup, var(--virke-djup)) !important;
+    box-shadow: inset 0 0 0 1px rgb(var(--t-accent-rgb) / .35) !important;
+    animation: knapp-gloed 3.6s ease-in-out infinite;
+    transition: background-color .2s ease, color .2s ease, scale .18s cubic-bezier(.2, .7, .3, 1); }
+  html[data-sido-dold] body .topp .sok :is(svg, .i, .emo-ik),
+  html[data-sido-dold] body .topp > .knapp :is(svg, .i, .emo-ik),
+  html[data-sido-dold] body .chf-ikon[data-i-docka] :is(svg, .i, .emo-ik) { width: 16px; height: 16px; color: inherit; transform: none; }
+  /* Menyknappens pil vrids av sidoknappens egen stil: pekar åt höger när menyn är infälld */
+  html[data-sido-dold] body .sido-kant .sido-knapp svg { width: 16px; height: 16px; color: inherit; }
+  html[data-sido-dold] body .topp .sok:is(:hover, :focus-within),
+  html[data-sido-dold] body .topp > .knapp:is(:hover, :focus-visible),
+  html[data-sido-dold] body .sido-kant .sido-knapp:is(:hover, :focus-visible),
+  html[data-sido-dold] body .chf-ikon[data-i-docka]:is(:hover, :focus-visible) {
+    background: var(--t-accent, #e29a4a) !important; color: var(--t-pa-accent, #2a1a0b) !important;
+    box-shadow: 0 0 0 4px rgb(var(--t-accent-rgb) / .14), 0 6px 16px -8px rgb(var(--t-accent-djup-rgb) / .6) !important;
+    animation: none; scale: 1.06; transform: none; }
+  html[data-sido-dold] body :is(.topp .sok, .topp > .knapp, .sido-kant .sido-knapp, .chf-ikon[data-i-docka]):active { scale: .94; }
+  html.sido-glider body :is(.topp .sok, .topp > .knapp, .chf-ikon[data-i-docka]) { animation: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-sido-dold] body :is(.topp .sok, .topp > .knapp, .chf-ikon[data-i-docka]) { animation: none; }
+}
+
+/* Chefsidans hälsning: samma språk som översikten */
+html:not([data-layout="minimal"]) section.lp-chefhjalte .etikett { margin: 0; font: 500 .9375rem/1.3 var(--sans); letter-spacing: 0; text-transform: none; color: inherit; opacity: .66; }
+html:not([data-layout="minimal"]) section.lp-chefhjalte .etikett::before { display: none; }
+html:not([data-layout="minimal"]) section.lp-chefhjalte h1 { margin: 8px 0 14px; font: 500 clamp(2.6rem, 1.3rem + 3.1vw, 4.4rem)/1.08 var(--rubrik); letter-spacing: -.03em; }
+html:not([data-layout="minimal"]) section.lp-chefhjalte h1 em { display: block; margin-top: .3em; font: 400 clamp(1.25rem, 1.05rem + .7vw, 1.625rem)/1.25 var(--rubrik); letter-spacing: -.01em; background: none; -webkit-text-fill-color: currentColor; color: inherit; opacity: .78; animation: none; }
+.lp-namn { position: relative; display: inline-block; font-weight: 700; color: var(--virke, var(--t-accent-text)); }
+@media (prefers-reduced-motion: no-preference) {
+  .vy--in section.lp-chefhjalte .ao-text > * { animation: halsning-upp .6s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .vy--in section.lp-chefhjalte .ao-text > :nth-child(2) { animation-delay: .08s; }
+  .vy--in section.lp-chefhjalte .ao-text > :nth-child(3) { animation-delay: .22s; }
+  .vy--in section.lp-chefhjalte .ao-text > :nth-child(4) { animation-delay: .32s; }
+  .vy--in section.lp-chefhjalte .ao-text > :nth-child(5) { animation-delay: .4s; }
+}
+
+/* Ett starkt kort: det viktigaste just nu får hela färgen, resten är lugnt. Nyckeltalen får större siffror */
+html body .hero .kpi__tal { font-size: clamp(2rem, 1.35rem + 1.3vw, 2.75rem); font-weight: 600; letter-spacing: -.03em; }
+html body .hero .hero__kpi .kpi { border-radius: 22px; }
+html body .hero .hero__kpi[data-stark="0"] > .kpi:nth-child(1),
+html body .hero .hero__kpi[data-stark="1"] > .kpi:nth-child(2) {
+  background: linear-gradient(155deg, var(--t-virke-2, var(--t-accent)), var(--t-accent));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .28), 0 22px 40px -24px rgb(var(--t-accent-rgb) / .9);
+  color: var(--t-pa-accent); }
+:is(html body .hero .hero__kpi[data-stark="0"] > .kpi:nth-child(1), html body .hero .hero__kpi[data-stark="1"] > .kpi:nth-child(2)) :is(.kpi__etikett, .kpi__tal, small) { color: inherit; }
+:is(html body .hero .hero__kpi[data-stark="0"] > .kpi:nth-child(1), html body .hero .hero__kpi[data-stark="1"] > .kpi:nth-child(2)) small { opacity: .84; }
+:is(html body .hero .hero__kpi[data-stark="0"] > .kpi:nth-child(1), html body .hero .hero__kpi[data-stark="1"] > .kpi:nth-child(2)) .kpi__ikon { background: rgb(255 255 255 / .26); box-shadow: none; color: inherit; }
+:is(html body .hero .hero__kpi[data-stark="0"] > .kpi:nth-child(1), html body .hero .hero__kpi[data-stark="1"] > .kpi:nth-child(2)) .kpi__dagar i { background: currentColor; opacity: .26; box-shadow: none; }
+:is(html body .hero .hero__kpi[data-stark="0"] > .kpi:nth-child(1), html body .hero .hero__kpi[data-stark="1"] > .kpi:nth-child(2)) .kpi__dagar i.idag { opacity: .85; }
+:is(html body .hero .hero__kpi[data-stark="0"] > .kpi:nth-child(1), html body .hero .hero__kpi[data-stark="1"] > .kpi:nth-child(2)) .kpi__band i { background: currentColor; opacity: .4; }
+
+/* Nästa möte: en mörk bubbla som svävar över byn */
+.hero__by { position: relative; }
+.hero__mote { position: absolute; z-index: 3; top: 4px; left: 0; display: grid; gap: 3px; max-width: 250px; padding: 13px 16px; border-radius: 20px; background: var(--t-kol); box-shadow: 0 24px 44px -22px rgb(var(--t-skugga-rgb) / .85), inset 0 1px 0 rgb(255 255 255 / .08); color: var(--t-pa-kol); text-decoration: none; transition: transform .28s cubic-bezier(.3, 1.4, .5, 1); }
+.hero__mote:hover { transform: translateY(-2px); }
+.hero__mote small { font-size: .75rem; opacity: .68; }
+.hero__mote b { overflow: hidden; font: 600 .9375rem/1.25 var(--rubrik); text-overflow: ellipsis; white-space: nowrap; }
+.hero__mote span { display: flex; align-items: center; gap: 7px; margin-top: 5px; font-size: .75rem; opacity: .86; }
+.hero__mote .avatar { width: 22px; height: 22px; font-size: .5625rem; }
+.vy--in .hero__mote { animation: halsning-upp .6s cubic-bezier(.2, .7, .2, 1) .7s backwards; }
+@media (prefers-reduced-motion: reduce) { .vy--in .hero__mote { animation: none; } }

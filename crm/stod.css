@@ -1,0 +1,93 @@
+/* Legohus CRM – supportläget (stod.js): bandet över innehållet och teamraderna i administratörens meny. */
+.stod-band { position: fixed; top: var(--ram, 12px); left: 50%; z-index: 960; display: flex; align-items: center; gap: 14px; box-sizing: border-box; width: min(1100px, calc(100vw - 32px));
+  min-height: 58px; padding: 8px 8px 8px 10px; border-radius: 20px; color: var(--vx-stod-text);
+  background: radial-gradient(80% 140% at 0% 0%, rgb(var(--t-virke-rgb) / .22), transparent 60%), linear-gradient(160deg, #2c2721, var(--t-kol));
+  box-shadow: 0 24px 48px -22px rgb(var(--t-skugga-rgb) / .75), inset 0 0 0 1px rgb(var(--t-virke-rgb) / .3); animation: stod-in .55s cubic-bezier(.22, 1, .36, 1) both; }
+.stod-band[style*="left"] { transform: none; }
+.stod-band:not([style*="left"]) { transform: translateX(-50%); }
+.stod-band::after { content: ""; position: absolute; left: 18%; right: 18%; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgb(var(--t-virke-2-rgb) / .8), transparent); }
+.stod-band[data-ut] { animation: stod-ut .3s ease-in both; }
+@keyframes stod-in { from { opacity: 0; translate: 0 -22px; scale: .97; } }
+@keyframes stod-ut { to { opacity: 0; translate: 0 -14px; scale: .98; } }
+.stod-band__ikon { position: relative; display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 13px; background: rgb(var(--t-virke-rgb) / .14); color: var(--t-sten-accent); }
+.stod-band__ikon .emo-ik { width: 19px; height: 19px; }
+.stod-band__ikon i { position: absolute; top: -2px; right: -2px; width: 10px; height: 10px; border-radius: 50%; background: var(--virke); box-shadow: 0 0 0 2px var(--vx-241f1a); animation: stod-live 2s ease-out infinite; }
+@keyframes stod-live { 0% { box-shadow: 0 0 0 2px var(--vx-241f1a), 0 0 0 2px rgb(var(--t-virke-rgb) / .6); } 100% { box-shadow: 0 0 0 2px var(--vx-241f1a), 0 0 0 11px rgb(var(--t-virke-rgb) / 0); } }
+.stod-band__text { display: grid; gap: 2px; min-width: 0; }
+.stod-band__text small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 .6rem/1.2 var(--rubrik); letter-spacing: .12em; text-transform: uppercase; color: rgb(var(--t-pa-kol-rgb) / .55); }
+.stod-band__text b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 .95rem/1.2 var(--rubrik); }
+/* Växla konto: ett segment med namn, det valda lyser */
+.stod-band__val { display: flex; gap: 2px; margin-left: auto; padding: 3px; border-radius: 14px; background: rgb(var(--t-pa-kol-vit-rgb) / .06); box-shadow: inset 0 0 0 1px rgb(var(--t-pa-kol-vit-rgb) / .06); }
+.stod-band__val button { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 12px 0 4px; border: 0; border-radius: 11px; background: none; font: 600 .78rem/1 var(--rubrik); color: rgb(var(--t-pa-kol-rgb) / .65); cursor: pointer; transition: background-color .25s, color .25s; }
+.stod-band__val button:hover { color: var(--vx-stod-vald); background: rgb(var(--vx-stod-hover-rgb) / .06); }
+.stod-band__val button[aria-pressed="true"] { background: rgb(var(--t-virke-rgb) / .18); color: var(--vx-stod-vald); box-shadow: inset 0 0 0 1px rgb(var(--t-virke-rgb) / .45); }
+.stod-band__val .avatar { width: 28px; height: 28px; border-radius: 50%; font-size: .58rem; }
+.stod-band__fakta { display: grid; gap: 3px; flex: none; padding: 0 6px 0 14px; border-left: 1px solid rgb(var(--t-gradde-rgb) / .12); font-size: .72rem; color: rgb(var(--t-pa-kol-rgb) / .6); }
+.stod-band__fakta > span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.stod-band__fakta .emo-ik { width: 12px; height: 12px; opacity: .8; }
+.stod-band__status i { width: 7px; height: 7px; border-radius: 50%; background: var(--n); box-shadow: 0 0 6px var(--n); }
+.stod-band__ut { display: inline-flex; align-items: center; gap: 8px; flex: none; min-height: 42px; padding: 0 16px; border: 0; border-radius: 13px; background: linear-gradient(160deg, var(--t-virke-2), var(--t-virke));
+  font: 600 .8rem/1 var(--rubrik); color: var(--t-pa-accent); cursor: pointer; transition: transform .25s var(--studs), box-shadow .25s; }
+.stod-band__ut:hover { transform: translateY(-1px); box-shadow: 0 12px 22px -12px rgb(var(--t-virke-rgb) / .95); }
+.stod-band__ut:active { transform: scale(.97); }
+.stod-band__ut .emo-ik { width: 15px; height: 15px; }
+/* En tunn varm ram runt fönstret visar att man är i någon annans konto */
+html[data-support] body::after { content: ""; position: fixed; inset: 0; z-index: 959; pointer-events: none; box-shadow: inset 0 0 0 2px rgb(var(--t-virke-rgb) / .7); }
+/* Bandet tar 58 px + 12 px luft upptill – sidorna, chatten och de klistrade spalterna räknar med det, så att allt
+   fortfarande börjar och slutar i jämnhöjd med menyn */
+html[data-support] { --stod: 70px; }
+@media (min-width: 721px) {
+  html[data-support] body .vy { padding-top: calc(var(--ram, 12px) + var(--stod)); }
+  html[data-support] body .ch { height: calc(100vh - 2 * var(--ram, 12px) - var(--stod)); min-height: 470px; }
+  html[data-support] body .stegband, html[data-support] body .kal__sida, html[data-support] body .dokyta { top: calc(var(--ram, 12px) + var(--stod)); }
+  html[data-support] body .inkorg__lista { top: calc(var(--ram, 12px) + var(--stod)); max-height: calc(100vh - 2 * var(--ram, 12px) - var(--stod)); }
+}
+@media (max-width: 1180px) { .stod-band__fakta { display: none; } }
+@media (max-width: 900px) { .stod-band__val button > span:last-child { display: none; } .stod-band__val button { padding: 0 4px; } }
+@media (max-width: 720px) { .stod-band { top: auto; bottom: 86px; } .stod-band__text small, .stod-band__ut span { display: none; } }
+
+/* Teamet i administratörens meny */
+.sido__konto { width: 100%; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.sido__konto .avatar { flex: none; width: 32px; height: 32px; border-radius: 50%; font-size: .66rem; }
+.sido__konto .avatar .narvaro-prick { width: 9px; height: 9px; }
+.sido__konto > span:nth-child(2) { flex: 1; min-width: 0; }
+.sido__ga { flex: none; padding: 3px 9px; border-radius: 999px; background: var(--virke-ljus); font: 600 .66rem/1.2 var(--rubrik); color: var(--virke-djup); opacity: 0; transform: translateX(-4px); transition: opacity .2s, transform .25s var(--studs); }
+.sido__konto:hover .sido__ga, .sido__konto:focus-visible .sido__ga { opacity: 1; transform: none; }
+html[data-sido-tat] .sido__konto .avatar { width: 29px; height: 29px; }
+
+/* Menyn på chattbubblan (chatt.js ikonMeny) */
+.chf-meny { position: fixed; z-index: 1000; display: grid; gap: 2px; width: 244px; padding: 8px; border-radius: 18px; color: var(--t-text);
+  background: linear-gradient(180deg, var(--t-yta-varm), var(--t-gradde)); box-shadow: 0 24px 50px -20px rgb(var(--t-skugga-djup-rgb) / .55), inset 0 0 0 1px rgb(var(--t-virke-rgb) / .45);
+  animation: chf-meny-in .3s cubic-bezier(.22, 1, .36, 1) both; }
+.chf-meny[data-ut] { animation: chf-meny-ut .18s ease-in both; }
+@keyframes chf-meny-in { from { opacity: 0; transform: scale(.94) translateY(6px); } }
+@keyframes chf-meny-ut { to { opacity: 0; transform: scale(.96); } }
+.chf-meny header { display: grid; gap: 2px; padding: 6px 10px 8px; margin-bottom: 2px; border-bottom: 1px solid rgb(var(--t-blaeck-rgb) / .07); }
+.chf-meny header b { font: 700 .95rem/1.2 var(--rubrik); }
+.chf-meny header small { font-size: .74rem; color: var(--text-3); }
+.chf-meny button { display: flex; align-items: center; gap: 11px; width: 100%; min-height: 42px; padding: 6px 10px; border: 0; border-radius: 12px; background: none; font: 600 .86rem/1.2 var(--rubrik); color: var(--t-text); text-align: left; cursor: pointer; transition: background-color .2s; }
+.chf-meny button:hover, .chf-meny button:focus-visible { background: var(--t-yta); outline: none; box-shadow: inset 0 0 0 1px rgb(var(--t-virke-rgb) / .5); }
+.chf-meny button > .emo-ik, .chf-meny button > .i { flex: none; width: 18px; height: 18px; color: var(--virke-djup); }
+.chf-meny button > span { flex: 1; display: grid; gap: 1px; min-width: 0; }
+.chf-meny button small { font: 500 .7rem/1.2 var(--sans); color: var(--text-3); }
+.chf-meny__vaxel { position: relative; flex: none; width: 38px; height: 22px; border-radius: 999px; background: rgb(var(--t-blaeck-rgb) / .14); transition: background-color .25s; }
+.chf-meny__vaxel::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--t-yta); box-shadow: 0 2px 5px rgba(0, 0, 0, .2); transition: transform .3s var(--studs); }
+.chf-meny [aria-checked="true"] .chf-meny__vaxel { background: var(--virke-djup); }
+.chf-meny [aria-checked="true"] .chf-meny__vaxel::after { transform: translateX(16px); }
+.chf-meny__stang > .i { color: var(--rod) !important; }
+.chf-meny__stang:hover { color: var(--rod); }
+/* Stör ej: en liten måne på bubblan */
+.chf-ikon[data-tyst]::before { content: ""; position: absolute; left: -2px; bottom: -2px; width: 16px; height: 16px; border-radius: 50%; background: var(--t-text-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 14.6A8.2 8.2 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6z' fill='%23fbf4e8'/%3E%3C/svg%3E") center / 10px no-repeat; box-shadow: 0 0 0 2px var(--t-yta); }
+@media (prefers-reduced-motion: reduce) { .stod-band, .stod-band[data-ut], .stod-band__ikon i, .chf-meny, .chf-meny[data-ut] { animation: none; } }
+
+/* Bandet i samma varma stengrå som de andra mörka ytorna, med ljusa ikoner */
+.stod-band { background: radial-gradient(80% 140% at 0% 0%, rgb(var(--t-virke-2-rgb) / .16), transparent 60%), linear-gradient(160deg, var(--t-sten-1), var(--vx-47413b)); box-shadow: 0 24px 48px -22px rgb(var(--vx-28221c-rgb) / .6), inset 0 0 0 1px rgb(var(--t-pa-sten-rgb) / .18); }
+.stod-band__ikon { background: rgb(var(--t-virke-2-rgb) / .2); box-shadow: inset 0 0 0 1px rgb(var(--t-virke-2-rgb) / .4); color: var(--t-sten-ikon); }
+.stod-band__ikon .emo-ik, .stod-band__fakta .emo-ik { filter: var(--vx-stod-ikonfilter); opacity: 1; }
+.stod-band__ikon i { box-shadow: 0 0 0 2px var(--vx-544d46); animation: none; }
+.stod-band__text small, .stod-band__fakta { color: rgb(var(--vx-fff4e6-rgb) / .75); }
+.stod-band__val { background: rgb(var(--t-pa-sten-rgb) / .08); box-shadow: inset 0 0 0 1px rgb(var(--t-pa-sten-rgb) / .14); }
+.stod-band__val button { color: rgb(var(--vx-fff4e6-rgb) / .8); }
+.stod-band__val button[aria-pressed="true"] { background: rgb(var(--t-virke-2-rgb) / .24); box-shadow: inset 0 0 0 1px rgb(var(--t-virke-2-rgb) / .55); }
+.stod-band__val .avatar { box-shadow: 0 0 0 2px rgb(var(--t-pa-sten-rgb) / .55); }
+.stod-band__fakta { border-left-color: rgb(var(--t-pa-sten-rgb) / .18); }

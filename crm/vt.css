@@ -1,0 +1,31 @@
+/* Legohus CRM – sidbytena mellan hemsidan, inloggningen och CRM:et (vt.js sätter riktningen). Framåt: den gamla sidan tonar och
+   krymper en aning, den nya glider upp (Uperformances li-in). Bakåt: tvärtom – den gamla sjunker, den nya kommer ovanifrån.
+   Märket (lh-logga) glider mellan sidorna; virveln (ih-virvel) står still mellan inloggningen och CRM:et. Högst 0,45 s.
+   Bara transform och opacity. Hemsidans halva står i ../ios.css. */
+@view-transition { navigation: auto; }
+
+::view-transition-old(root) { animation: vt-ut-fram .26s cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: vt-in-fram .42s cubic-bezier(.22, 1, .36, 1) both; }
+html:active-view-transition-type(bak)::view-transition-old(root), html[data-vt="bak"]::view-transition-old(root) { animation: vt-ut-bak .26s cubic-bezier(.4, 0, 1, 1) both; }
+html:active-view-transition-type(bak)::view-transition-new(root), html[data-vt="bak"]::view-transition-new(root) { animation: vt-in-bak .42s cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes vt-ut-fram { to { opacity: 0; transform: scale(.985) translateY(-6px); } }
+@keyframes vt-in-fram { from { opacity: 0; transform: translateY(14px); } }
+@keyframes vt-ut-bak { to { opacity: 0; transform: translateY(10px); } }
+@keyframes vt-in-bak { from { opacity: 0; transform: scale(1.012) translateY(-12px); } }
+
+/* Märket glider mellan sidorna */
+::view-transition-group(lh-logga) { animation-duration: .45s; animation-timing-function: cubic-bezier(.32, .72, 0, 1); }
+::view-transition-old(lh-logga), ::view-transition-new(lh-logga) { animation-duration: .3s; }
+.li-logga .lh-logga, .sido__logo img { view-transition-name: lh-logga; }
+
+/* Virveln (inloggningen → CRM:et) bär sidbytet själv i samma fas på båda sidorna – vt.js hoppar då över övergången */
+
+/* Utan övergångar mellan dokument: en enkel toning in */
+html.vt-reserv body { animation: vt-reserv .35s ease-out both; }
+@keyframes vt-reserv { from { opacity: 0; } }
+html.vt-reserv[data-laddar] body { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  html.vt-reserv body { animation: none; }
+}

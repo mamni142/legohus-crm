@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-hashes' 'sha256-H5g9WyQ8UJhrZM40fDXmPw+oGCf5Rb3pAOPAen+CdDg=' 'sha256-0bBHHmHhMAW4Cr+FBanPITR1Fi2xvX0ms7yXLehl9eE=' 'sha256-S70QfIagA+kHzbEi/P8/8bULN2r51QtQeR1XiGnE8gc=' 'sha256-g99aSnTrf81ifwq72HgkWTDPfxXRKYzEVVwGwjihrRo=' 'sha256-R+U4f5kQNSyFnuZDkdT+QnJ7AdRkWSnns6DFt9GpAx0=' 'sha256-4dMSgJL4+VlEpajMCZtJTu1pJImc8n4qGch3Zyr9B9w=' 'sha256-ugwPjq8lz/JPU4b4hwaPcqxGoXvs9NUgo3wFMcfJA+E=' 'sha256-wl3RK0swqIjDBdNQ7RUWR96YN2MUwXz2cLXFZiQGGSE=' 'sha256-VXn0WywE9SOXPjarP6a4jPKPM072GYAhmQH0JD19J0M=' 'sha256-16s4Z5XsIC7rjYzjiI8q5Owdq5tK+bhRSzPTPWH55eI=' 'sha256-yw4ZCqCWT2D1NmkUsM8MwA4KXaQ3II1OebaJ5DCNHXI=' 'sha256-YYKOHaD7BlEgkIopi3CAKJt4eW52UBm+Fo1z2arrxh8=' 'sha256-Jj2CXT+ucRAqCFshnI2cBlnj8TTAn5BQEHLv+qX7Rhw=' 'sha256-Xvut8khRl2pA+fLvvzSd5t/5lpZdZ+xkwdeqe6LHvVo=' 'sha256-G72wUq04P6dZvDcUkUkbhfQAJpSs+V+qjQhFcLzo9h0=' 'sha256-xFkYM7R26oDNpalEgiSnyxNF7QAahKd2webxqxRmh5c=' 'sha256-a/d8X2gZiYm6X5pkYjSTEqb0hkHk4VseX9qy9VlN4yY=' 'sha256-13HBod58FU3XZ/KYIT2vWB2ZQq+iGQO+yRdBGdQteRg=' 'sha256-z+VnBsW2uVwgFeiitdhopGBXPsvv0fTSotwjBiqY4G0=' 'sha256-HNTOoweqw2CWWUJeGqMFdi3aMXfZlToOClFnV2ZQKsw=' 'sha256-KQ+qJL/1QtYQT39y+CIJf/xnjL4AJsXEHC5HXsO79zo=' 'sha256-fidqYnzD+FWNjNAq0eKtXDorR69EjZkvRT7far7kIfI=' 'sha256-F0A8h8fNK3vbyldWd84L2PhTUim/PPl77SkJ1OkunEw=' 'sha256-b085wQOM/LvaZ6y/mTfmLGOQwUEdpiUNKDWO8KXfm18=' 'sha256-CH/wjDOhJ9+DGzJo/CJ//mCXbku67F3t2mJTuRMs1lI='; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="same-origin">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f7f5f0">
+<title>Logga in · Legohus CRM</title>
+<link rel="icon" href="../images/legohus.svg" type="image/svg+xml">
+<script src="tema-tidigt.js?v=20261108zb"></script>
+<script src="vt.js?v=20261127e"></script>
+<link rel="preload" href="../fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="logga-in.css?v=20261127e">
+<link rel="stylesheet" href="virvel.css?v=20261127e">
+<link rel="stylesheet" href="vt.css?v=20261127e">
+<script src="qr.js?v=20261127a" defer></script>
+<script src="tvasteg-tjanst.js?v=20261127e" defer></script>
+<script src="virvel.js?v=20261127e" defer></script>
+<script src="logga-in.js?v=20261127e" defer></script>
+</head>
+<!-- Inloggningen (2026-11-27, användaren: "Gör samma login som Uperformance CRM med mejladress … sidan ska se ut exakt som Uperformances
+     design"). Samma sida som Uperformance crm/logga-in.html i skarpt läge: e-post + lösenord, första gången ett eget lösenord,
+     tvåstegsverifiering med QR-kod och reservkoder, sedan koden från appen och virveln in i CRM:et. Stilen: logga-in.css (Uperformances
+     CSS, mint → virke), logiken: logga-in.js, kontrollen: tvasteg-tjanst.js. -->
+<body class="li-sida">
+<svg class="li-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="i-pil" viewBox="0 0 24 24"><path pathLength="1" d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-pil-v" viewBox="0 0 24 24"><path pathLength="1" d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+  <symbol id="i-bock" viewBox="0 0 24 24"><path pathLength="1" d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-oga" viewBox="0 0 24 24"><path pathLength="1" d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle pathLength="1" cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-las" viewBox="0 0 24 24"><rect pathLength="1" x="3" y="11" width="18" height="11" rx="2"/><path pathLength="1" d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-mejl" viewBox="0 0 24 24"><rect pathLength="1" x="2" y="4" width="20" height="16" rx="2"/><path pathLength="1" d="m22 7-10 6L2 7"/></symbol>
+  <symbol id="i-varning" viewBox="0 0 24 24"><path pathLength="1" d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path pathLength="1" d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle pathLength="1" cx="12" cy="12" r="10"/><path pathLength="1" d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-skold" viewBox="0 0 24 24"><path pathLength="1" d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path pathLength="1" d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-kopia" viewBox="0 0 24 24"><rect pathLength="1" x="9" y="9" width="13" height="13" rx="2"/><path pathLength="1" d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-ned" viewBox="0 0 24 24"><path pathLength="1" d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path pathLength="1" d="M18 6 6 18M6 6l12 12"/></symbol>
+</svg>
+
+<div class="li-rutnat">
+  <div class="li-vanster">
+    <div class="li-bakgrund" aria-hidden="true"><span></span><span></span></div>
+    <header class="li-topp">
+      <a class="li-logga" href="https://legohusstockholm.se/index.html" aria-label="Legohus – till hemsidan">
+        <span class="li-logga-hel">
+          <svg class="lh-logga" viewBox="-6 -6 1250 316" width="103" height="26" aria-hidden="true" focusable="false" data-lh-rita>
+            <path class="lh-tak" d="M0 112 L145 0 L260 103 L260 129 L145 27 L0 138 Z"/>
+            <path class="lh-tak-linje" pathLength="1" d="M0 112 L145 0 L260 103 L260 129 L145 27 L0 138 Z"/>
+            <rect class="lh-vagg lh-vagg-1" x="30" y="100" width="30" height="152"/>
+            <rect class="lh-vagg lh-vagg-2" x="95" y="80" width="30" height="172"/>
+            <rect class="lh-golv" x="95" y="222" width="165" height="30"/>
+            <rect class="lh-ruta lh-ruta-1" x="170" y="138" width="22" height="22"/>
+            <rect class="lh-ruta lh-ruta-2" x="198" y="138" width="22" height="22"/>
+            <rect class="lh-ruta lh-ruta-3" x="170" y="166" width="22" height="22"/>
+            <rect class="lh-ruta lh-ruta-4" x="198" y="166" width="22" height="22"/>
+            <path class="lh-ord" d="M368.2 252V88H385.6V235.3H463.2V252ZM530.8 255.4Q512.9 255.4 499.6 247.5Q486.4 239.5 479 225Q471.7 210.5 471.7 191.1Q471.7 170.9 478.9 156.2Q486.2 141.5 499.3 133.6Q512.4 125.6 530.2 125.6Q548.4 125.6 561.3 134Q574.3 142.4 580.9 158Q587.5 173.7 586.7 195.4H569V189.2Q568.6 165.5 558.9 153.5Q549.3 141.5 530.7 141.5Q511 141.5 500.6 154.2Q490.3 166.9 490.3 190.5Q490.3 213.5 500.6 226.1Q511 238.8 530.2 238.8Q543.2 238.8 552.8 232.7Q562.5 226.7 568.1 215.5L584.5 221.6Q577.2 237.7 563 246.6Q548.7 255.4 530.8 255.4ZM484.1 195.4V180.9H577.5V195.4ZM657.1 310.1Q647.6 310.1 638.4 307.3Q629.3 304.4 621.5 298.5Q613.8 292.5 608.5 283L624.4 274.3Q629.4 284.3 638.5 288.7Q647.5 293.1 657.1 293.1Q670.1 293.1 678.3 288.3Q686.4 283.5 690.1 274.1Q693.9 264.6 693.8 250.6V217.6H695.8V129H711.4V250.8Q711.4 256 711.1 260.8Q710.8 265.6 710 270.3Q707.7 283.9 700.9 292.7Q694.1 301.5 683.1 305.8Q672 310.1 657.1 310.1ZM655.9 255.4Q638.7 255.4 626.4 246.8Q614.2 238.3 607.7 223.5Q601.2 208.8 601.2 190.4Q601.2 172 607.7 157.3Q614.2 142.7 626.3 134.1Q638.4 125.6 655.3 125.6Q672.7 125.6 684.5 134Q696.4 142.5 702.4 157.1Q708.5 171.8 708.5 190.4Q708.5 208.7 702.5 223.5Q696.4 238.2 684.7 246.8Q672.9 255.4 655.9 255.4ZM657.7 239.3Q670.7 239.3 679.1 232.9Q687.6 226.6 691.7 215.5Q695.8 204.5 695.8 190.4Q695.8 176.1 691.7 165.1Q687.5 154.1 679.2 147.9Q670.8 141.7 658.2 141.7Q645.1 141.7 636.5 148.2Q628 154.6 623.9 165.6Q619.7 176.6 619.7 190.4Q619.7 204.2 624 215.3Q628.2 226.3 636.6 232.8Q645.1 239.3 657.7 239.3ZM790.8 255.4Q772.5 255.4 759.4 247.1Q746.3 238.8 739.4 224.1Q732.4 209.4 732.4 190.4Q732.4 171 739.5 156.4Q746.6 141.8 759.7 133.7Q772.8 125.6 790.8 125.6Q809.2 125.6 822.3 133.9Q835.4 142.1 842.4 156.7Q849.3 171.3 849.3 190.4Q849.3 209.7 842.3 224.3Q835.3 239 822.2 247.2Q809.1 255.4 790.8 255.4ZM790.8 238.8Q811 238.8 820.9 225.3Q830.8 211.8 830.8 190.4Q830.8 168.4 820.8 155.3Q810.9 142.2 790.8 142.2Q777.2 142.2 768.4 148.4Q759.6 154.5 755.2 165.4Q750.9 176.2 750.9 190.4Q750.9 212.3 761 225.5Q771.2 238.8 790.8 238.8ZM959 252V189.4Q959 179.5 957.1 171Q955.3 162.5 951.1 156.1Q946.9 149.7 940.2 146.1Q933.5 142.5 923.8 142.5Q915.2 142.5 908.5 145.5Q901.8 148.4 897.2 154.1Q892.7 159.7 890.3 167.9Q887.9 176.1 887.9 186.6L875.8 183.6Q875.8 164.9 882.3 152.1Q888.9 139.2 900.5 132.6Q912.1 125.9 927.4 125.9Q938.6 125.9 946.9 129.4Q955.1 132.8 960.9 138.7Q966.6 144.6 970 152.2Q973.5 159.7 975 168Q976.6 176.2 976.6 184.3V252ZM870.3 252V88H886.1V180.2H887.9V252ZM1049.1 255.1Q1037.9 255.1 1029.6 251.6Q1021.3 248.2 1015.6 242.3Q1009.9 236.4 1006.4 228.8Q1003 221.3 1001.4 213Q999.9 204.8 999.9 196.7V129H1017.5V191.6Q1017.5 201.4 1019.3 209.9Q1021.2 218.5 1025.4 224.9Q1029.6 231.3 1036.3 234.9Q1043 238.5 1052.7 238.5Q1061.3 238.5 1068 235.5Q1074.7 232.6 1079.2 226.9Q1083.8 221.3 1086.2 213.1Q1088.6 204.9 1088.6 194.4L1100.7 197.4Q1100.7 216.1 1094.1 228.9Q1087.6 241.8 1075.9 248.4Q1064.3 255.1 1049.1 255.1ZM1090.4 252V221.2H1088.6V129H1106.1V252ZM1180 255.3Q1158.3 255.3 1144.3 245.9Q1130.3 236.5 1127.1 219.7L1144.9 216.8Q1147.6 227.2 1157.2 233.3Q1166.8 239.4 1180.9 239.4Q1194.6 239.4 1202.6 233.7Q1210.5 228 1210.5 218.1Q1210.5 212.5 1207.9 208.9Q1205.4 205.4 1197.6 202.4Q1189.8 199.4 1174.4 195.2Q1157.7 190.7 1148.3 186.1Q1138.8 181.5 1134.9 175.5Q1130.9 169.5 1130.9 160.8Q1130.9 150.3 1136.8 142.3Q1142.7 134.4 1153.2 130Q1163.7 125.6 1177.7 125.6Q1191.6 125.6 1202.6 130.1Q1213.6 134.5 1220.3 142.6Q1227.1 150.7 1228.3 161.5L1210.5 164.7Q1208.8 154 1200 147.9Q1191.1 141.7 1177.5 141.4Q1164.7 141.1 1156.6 146.2Q1148.5 151.4 1148.5 160Q1148.5 164.8 1151.4 168.2Q1154.3 171.7 1162.1 174.7Q1169.9 177.7 1184.4 181.3Q1201.2 185.6 1210.8 190.4Q1220.5 195.2 1224.5 201.7Q1228.6 208.3 1228.6 217.8Q1228.6 235.3 1215.6 245.3Q1202.7 255.3 1180 255.3Z"/>
+          </svg>
+        </span>
+        <span><small>CRM</small></span>
+      </a>
+      <a class="li-tillbaka" href="https://legohusstockholm.se/index.html"><svg class="ikon" aria-hidden="true"><use href="#i-pil-v"/></svg><span>Till hemsidan</span></a>
+    </header>
+
+    <main class="li-main">
+      <p class="li-eyebrow"><i aria-hidden="true"></i><span>Prototyp</span></p>
+      <h1>Välkommen tillbaka</h1>
+      <p class="li-ingress"><span data-li-halsning>Hej</span>! Logga in för att fortsätta till CRM:et.</p>
+
+      <!-- E-post + lösenord (steg ett) → eget lösenord första gången → ställ in appen → reservkoder; sedan koden från appen. -->
+      <form class="li-inlogg" data-li-form data-metod="losenord" novalidate>
+        <div class="li-steg" data-li-steg="epost">
+          <label class="li-falt-ram"><svg class="ikon" aria-hidden="true"><use href="#i-mejl"/></svg><span class="sr">E-postadress</span><input class="li-falt" type="email" name="epost" autocomplete="username" inputmode="email" maxlength="254" placeholder="namn@legohusstockholm.se" spellcheck="false" autocapitalize="off" required data-li-epost></label>
+          <label class="li-falt-ram li-losen-ram" data-li-bara-losen><svg class="ikon" aria-hidden="true"><use href="#i-las"/></svg><span class="sr">Lösenord</span><input class="li-falt" type="password" name="losenord" autocomplete="current-password" maxlength="200" placeholder="Lösenord" required data-li-losen><button type="button" class="li-visa" data-li="visa-losen" aria-label="Visa lösenordet" aria-pressed="false"><svg class="ikon" aria-hidden="true"><use href="#i-oga"/></svg></button></label>
+          <button class="li-knapp" type="submit" data-li-knapp aria-label="Logga in"><span class="sr">Logga in</span><svg class="ikon" aria-hidden="true"><use href="#i-pil"/></svg><svg class="ikon li-bock" aria-hidden="true"><use href="#i-bock"/></svg></button>
+          <div class="li-kodlankar li-metodlank"><button type="button" data-li="glomt">Glömt lösenordet?</button></div>
+        </div>
+        <div class="li-steg" data-li-steg="nytt" hidden>
+          <p class="li-stegmarke"><svg class="ikon" aria-hidden="true"><use href="#i-las"/></svg>Första inloggningen · Välj ett eget lösenord</p>
+          <p class="li-skickat li-nytt-text"><span class="li-ikon"><svg class="ikon" aria-hidden="true"><use href="#i-skold"/></svg></span><span>Du loggade in med det tillfälliga lösenordet. Välj ett eget – minst <b data-li-minst>10</b> tecken, gärna några ord.</span></p>
+          <label class="li-falt-ram"><svg class="ikon" aria-hidden="true"><use href="#i-las"/></svg><span class="sr">Nytt lösenord</span><input class="li-falt" type="password" name="nytt" autocomplete="new-password" maxlength="200" placeholder="Nytt lösenord" aria-describedby="li-styrka" data-li-nytt></label>
+          <label class="li-falt-ram"><svg class="ikon" aria-hidden="true"><use href="#i-las"/></svg><span class="sr">Upprepa det nya lösenordet</span><input class="li-falt" type="password" name="upprepa" autocomplete="new-password" maxlength="200" placeholder="Upprepa lösenordet" data-li-upprepa></label>
+          <p class="li-styrka" id="li-styrka" data-li-styrka aria-live="polite"><i><i data-li-styrka-stapel></i></i><span data-li-styrka-text>Minst 10 tecken</span></p>
+          <button class="li-knapp" type="submit" data-li-knapp-nytt>Spara och logga in<svg class="ikon" aria-hidden="true"><use href="#i-pil"/></svg></button>
+          <div class="li-kodlankar"><button type="button" data-li="byt-epost">Avbryt</button></div>
+        </div>
+        <div class="li-steg" data-li-steg="ny-tvasteg" hidden>
+          <p class="li-stegmarke"><svg class="ikon" aria-hidden="true"><use href="#i-las"/></svg>Tvåstegsverifiering krävs · Ställ in appen</p>
+          <p class="li-skickat li-nytt-text"><span class="li-ikon"><svg class="ikon" aria-hidden="true"><use href="#i-skold"/></svg></span><span>Alla konton loggar in med en kod från en autentiseringsapp, till exempel Microsoft Authenticator eller Google Authenticator. Skanna QR-koden med appen och skriv koden den visar.</span></p>
+          <div class="li-qr" data-li-qr role="img" aria-label="QR-kod för autentiseringsappen"><span class="li-qr-laddar">Hämtar …</span></div>
+          <p class="li-hemlighet"><span>Kan du inte skanna? Lägg till nyckeln för hand:</span><code data-li-hemlighet></code><button type="button" data-li="kopiera-nyckel"><svg class="ikon" aria-hidden="true"><use href="#i-kopia"/></svg><span>Kopiera nyckeln</span></button></p>
+          <label class="li-falt-ram"><svg class="ikon" aria-hidden="true"><use href="#i-las"/></svg><span class="sr">Koden från appen</span><input class="li-falt" type="text" name="nykod" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="7" placeholder="Koden från appen – 6 siffror" spellcheck="false" data-li-nykod></label>
+          <label class="li-kryss"><input type="checkbox" data-li-komihag-ny><span class="li-kryss-ruta" aria-hidden="true"><svg class="ikon"><use href="#i-bock"/></svg></span><span>Kom ihåg den här enheten i 30 dagar</span></label>
+          <button class="li-knapp" type="submit" data-li-knapp-ny>Slå på och logga in<svg class="ikon" aria-hidden="true"><use href="#i-pil"/></svg></button>
+          <div class="li-kodlankar"><button type="button" data-li="byt-epost">Avbryt</button></div>
+        </div>
+        <div class="li-steg" data-li-steg="reservkoder" hidden>
+          <p class="li-stegmarke"><svg class="ikon" aria-hidden="true"><use href="#i-bock"/></svg>Tvåstegsverifiering är på · Spara reservkoderna</p>
+          <p class="li-skickat li-nytt-text"><span class="li-ikon"><svg class="ikon" aria-hidden="true"><use href="#i-skold"/></svg></span><span>Tappar du telefonen loggar du in med en av de här koderna. Varje kod gäller en gång – <b>de visas bara nu</b>, så spara dem på ett säkert ställe.</span></p>
+          <ol class="li-reservkoder" data-li-reservkoder></ol>
+          <div class="li-reservknappar"><button type="button" data-li="kopiera-reserv"><svg class="ikon" aria-hidden="true"><use href="#i-kopia"/></svg><span>Kopiera</span></button><button type="button" data-li="ladda-reserv"><svg class="ikon" aria-hidden="true"><use href="#i-ned"/></svg><span>Ladda ned</span></button></div>
+          <button class="li-knapp" type="submit" data-li-knapp-reserv>Jag har sparat koderna – fortsätt<svg class="ikon" aria-hidden="true"><use href="#i-pil"/></svg></button>
+        </div>
+        <div class="li-steg" data-li-steg="kod" hidden>
+          <p class="li-stegmarke" data-li-bara-tvasteg><svg class="ikon" aria-hidden="true"><use href="#i-las"/></svg><span data-li-kodmarke>Steg 2 av 2 · Tvåstegsverifiering</span></p>
+          <p class="li-skickat"><span class="li-ikon"><svg class="ikon" aria-hidden="true"><use href="#i-skold"/></svg></span><span data-li-kodtext>Öppna din autentiseringsapp och skriv den sexsiffriga koden för Legohus CRM.</span></p>
+          <!-- Ett enda inmatningsfält (klistra in, autofyll av engångskod) – de sex rutorna är bara utseendet -->
+          <label class="li-kodetikett"><span class="sr" data-li-kodetikett>Koden från autentiseringsappen</span>
+            <span class="li-kod" data-li-kodruta>
+              <input class="li-kodfalt" type="text" name="kod" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="11" placeholder="000000" required spellcheck="false" aria-describedby="li-fel" data-li-kod>
+              <span class="li-rutor" aria-hidden="true"><i></i><i></i><i></i><b></b><i></i><i></i><i></i></span>
+            </span>
+          </label>
+          <label class="li-kryss"><input type="checkbox" data-li-komihag><span class="li-kryss-ruta" aria-hidden="true"><svg class="ikon"><use href="#i-bock"/></svg></span><span>Kom ihåg den här enheten i 30 dagar</span></label>
+          <button class="li-knapp" type="submit" data-li-knapp-kod>Verifiera<svg class="ikon" aria-hidden="true"><use href="#i-pil"/></svg><svg class="ikon li-bock" aria-hidden="true"><use href="#i-bock"/></svg></button>
+          <div class="li-kodlankar"><button type="button" data-li="reserv">Använd en reservkod</button><button type="button" data-li="byt-epost">Byt e-postadress</button></div>
+        </div>
+        <p class="li-fel" id="li-fel" data-li-fel role="alert" aria-live="assertive" hidden><svg class="ikon" aria-hidden="true"><use href="#i-varning"/></svg><span></span></p>
+      </form>
+      <p class="li-integritet">Prototyp: lösenord och koder kontrolleras i den här webbläsaren, inte på en server. Första inloggningen: det tillfälliga lösenordet <b data-li-tillfalligt>legohus2026</b>.</p>
+    </main>
+
+    <footer class="li-fot"><span>© <span data-ar>2026</span> LegoHus i Stockholm AB</span><a href="https://legohusstockholm.se/kontakt.html">Behöver du hjälp?</a></footer>
+  </div>
+</div>
+<div class="toaster" data-toaster aria-live="polite"></div>
+</body>
+</html>

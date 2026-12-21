@@ -1,0 +1,1251 @@
+/* ============================================================
+   Legohus CRM – guiderna (spotlight-turer), 2026-10-29.
+   Slöjan med urklippet, den pulserande ramen, pratbubblan,
+   guidemenyn och hjälpknappen. Prefix ihg- så att inget krockar
+   med CRM:ets egna klasser. Motorn: guide.js · turerna: turer.js.
+   ============================================================ */
+/* Temafärger som bara den här filen har (tema-bytet 2026-10-29): dagens exakta värde i Original, temats token i övriga teman. */
+:root {
+  --o-a7ecc2-ton: #a7ecc2;
+  --o-134a2b-txt: #134a2b;
+  --o-fff4e4-gradde: #fff4e4;
+  --o-6f3f17-accent-text-djup: #6f3f17;
+  --o-2a1a0b-pa-accent: #2a1a0b;
+  --o-ihg-pa-kol: #fffdf9;
+}
+:root[data-tema]:not([data-tema="original"]) {
+  --o-a7ecc2-ton: color-mix(in srgb, rgb(0.7 200.1 78.7) 34.6%, var(--t-yta));
+  --o-134a2b-txt: color-mix(in srgb, #134a2b 62%, var(--t-text));
+  --o-fff4e4-gradde: var(--t-gradde);
+  --o-6f3f17-accent-text-djup: var(--t-accent-text-djup);
+  --o-2a1a0b-pa-accent: var(--t-pa-accent);
+  --o-ihg-pa-kol: var(--t-pa-kol);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema]) {
+    --o-a7ecc2-ton: color-mix(in srgb, rgb(0.7 200.1 78.7) 34.6%, var(--t-yta));
+    --o-134a2b-txt: color-mix(in srgb, #134a2b 62%, var(--t-text));
+    --o-fff4e4-gradde: var(--t-gradde);
+    --o-6f3f17-accent-text-djup: var(--t-accent-text-djup);
+    --o-2a1a0b-pa-accent: var(--t-pa-accent);
+    --o-ihg-pa-kol: var(--t-pa-kol);
+  }
+}
+
+:root {
+  --ihg-mjuk: var(--mjuk, cubic-bezier(0.22, 1, 0.36, 1));
+  --ihg-rubrik: var(--rubrik, "Poppins", ui-sans-serif, system-ui, sans-serif);
+  --ihg-sans: var(--sans, "Manrope", ui-sans-serif, system-ui, sans-serif);
+  --ihg-z: 2147480000;
+}
+
+/* --- Lagret ------------------------------------------------------ */
+.ihg {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ihg-z);
+  pointer-events: none;
+  font-family: var(--ihg-sans);
+  color: var(--ihg-mork);
+  -webkit-font-smoothing: antialiased;
+}
+.ihg *, .ihg *::before, .ihg *::after { box-sizing: border-box; }
+
+/* Spärrarna runt hålet tar emot klick utanför (genomskinliga). */
+.ihg-sparr {
+  position: fixed;
+  pointer-events: auto;
+  background: transparent;
+}
+.ihg-sparr[hidden] { display: none; }
+
+/* Hålet: en enda ruta vars skugga mörkar allt runt omkring. */
+.ihg-hal {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  border-radius: calc(18px * var(--t-radie-k, 1));
+  box-shadow: 0 0 0 200vmax rgb(var(--t-blaeck-rgb) / 0.58);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s var(--ihg-mjuk);
+}
+.ihg.syns .ihg-hal { opacity: 1; }
+.ihg--flytt .ihg-hal,
+.ihg--flytt .ihg-ring {
+  transition: left 0.55s var(--ihg-mjuk), top 0.55s var(--ihg-mjuk), width 0.55s var(--ihg-mjuk), height 0.55s var(--ihg-mjuk),
+    border-radius 0.55s var(--ihg-mjuk), opacity 0.45s var(--ihg-mjuk);
+}
+
+/* Ramen runt det man ska titta på eller klicka på. */
+.ihg-ring {
+  position: fixed;
+  border-radius: calc(18px * var(--t-radie-k, 1));
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 0 0 2px var(--ihg-barn), 0 0 0 7px rgb(var(--t-virke-2-rgb) / 0.32), 0 0 34px 8px rgb(var(--t-accent-rgb) / 0.32);
+}
+.ihg-ring.syns { opacity: 1; }
+.ihg-ring::before,
+.ihg-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  animation: ihg-puls 2.2s var(--ihg-mjuk) infinite;
+}
+.ihg-ring::after { animation-delay: 1.1s; }
+.ihg-ring--klicka { box-shadow: 0 0 0 2.5px var(--ihg-barn), 0 0 0 8px rgb(var(--t-virke-2-rgb) / 0.42), 0 0 40px 12px rgb(var(--t-accent-rgb) / 0.42); }
+.ihg-ring--klicka::before, .ihg-ring--klicka::after { animation-duration: 1.6s; }
+.ihg-ring--klicka::after { animation-delay: 0.8s; }
+@keyframes ihg-puls {
+  0% { box-shadow: 0 0 0 0 rgb(var(--t-accent-rgb) / 0.6); }
+  70% { box-shadow: 0 0 0 18px rgb(var(--t-accent-rgb) / 0); }
+  100% { box-shadow: 0 0 0 18px rgb(var(--t-accent-rgb) / 0); }
+}
+
+/* "Klicka här" vid ramen. */
+.ihg-skylt {
+  position: fixed;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px 7px 9px;
+  border-radius: 999px;
+  background: var(--t-kol);
+  color: var(--o-ihg-pa-kol);
+  font: 600 0.75rem/1 var(--ihg-rubrik);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px -10px rgb(var(--t-skugga-rgb) / 0.7);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px) scale(0.96);
+  transition: opacity 0.3s var(--ihg-mjuk), transform 0.3s var(--ihg-mjuk);
+}
+.ihg-skylt.syns { opacity: 1; transform: none; animation: ihg-gunga 1.6s ease-in-out infinite; }
+.ihg-skylt svg { width: 15px; height: 15px; fill: none; stroke: var(--ihg-barn-ljus); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes ihg-gunga { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+/* --- Pratbubblan -------------------------------------------------- */
+.ihg-bubbla {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: min(372px, calc(100vw - 24px));
+  padding: 18px 18px 14px;
+  border-radius: calc(24px * var(--t-radie-k, 1));
+  background: var(--ihg-kram);
+  box-shadow: 0 0 0 1px rgb(var(--t-blaeck-rgb) / 0.07), 0 2px 4px rgb(var(--t-skugga-rgb) / 0.06), 0 30px 70px -28px rgb(var(--t-skugga-rgb) / 0.75);
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+  transform-origin: var(--ihg-ox, 50%) var(--ihg-oy, 0%);
+  transition: opacity 0.35s var(--ihg-mjuk), transform 0.45s var(--ihg-mjuk);
+  outline: none;
+}
+.ihg-bubbla.syns { opacity: 1; transform: none; }
+.ihg--flytt .ihg-bubbla.syns { transition: opacity 0.35s var(--ihg-mjuk), transform 0.45s var(--ihg-mjuk), left 0.55s var(--ihg-mjuk), top 0.55s var(--ihg-mjuk); }
+.ihg-bubbla--mitt { width: min(460px, calc(100vw - 24px)); padding: 26px 24px 18px; }
+.ihg-bubbla--ny .ihg-bubbla__inne { animation: ihg-in 0.5s var(--ihg-mjuk) both; }
+@keyframes ihg-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Pilen mot det markerade. */
+.ihg-pil {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: var(--ihg-kram);
+  border-radius: 3px;
+  transform: rotate(45deg);
+  box-shadow: -1px -1px 0 0 rgb(var(--t-blaeck-rgb) / 0.06);
+}
+.ihg-pil[hidden] { display: none; }
+.ihg-pil[data-sida="under"] { top: -7px; }
+.ihg-pil[data-sida="over"] { bottom: -7px; box-shadow: 1px 1px 0 0 rgb(var(--t-blaeck-rgb) / 0.06); }
+.ihg-pil[data-sida="hoger"] { left: -7px; box-shadow: -1px 1px 0 0 rgb(var(--t-blaeck-rgb) / 0.06); }
+.ihg-pil[data-sida="vanster"] { right: -7px; box-shadow: 1px -1px 0 0 rgb(var(--t-blaeck-rgb) / 0.06); }
+
+.ihg-bubbla__topp {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.ihg-tur {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--t-accent-djup);
+  font: 700 0.6875rem/1.2 var(--ihg-rubrik);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ihg-raknare {
+  flex: none;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgb(var(--t-accent-rgb) / 0.14);
+  color: var(--t-accent-djup);
+  font: 700 0.6875rem/1 var(--ihg-rubrik);
+  font-variant-numeric: tabular-nums;
+}
+.ihg-x {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin: -4px -6px -4px 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: rgb(var(--t-blaeck-rgb) / 0.55);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.ihg-x:hover { background: rgb(var(--t-blaeck-rgb) / 0.06); color: var(--ihg-mork); }
+.ihg-x svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+.ihg-bubbla h3 {
+  margin: 0 0 6px;
+  font: 600 1.125rem/1.25 var(--ihg-rubrik);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.ihg-bubbla--mitt h3 { font-size: 1.5rem; letter-spacing: -0.03em; }
+.ihg-text {
+  margin: 0;
+  color: rgb(var(--t-blaeck-rgb) / 0.74);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.ihg-text b { color: var(--ihg-mork); font-weight: 700; }
+.ihg-text p { margin: 0 0 8px; }
+.ihg-text p:last-child { margin-bottom: 0; }
+.ihg-text ul { margin: 6px 0 0; padding-left: 18px; }
+.ihg-text li { margin: 3px 0; }
+.ihg kbd, .ihg-meny kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 7px;
+  background: var(--t-yta);
+  box-shadow: inset 0 0 0 1px rgb(var(--t-blaeck-rgb) / 0.14), 0 2px 0 rgb(var(--t-blaeck-rgb) / 0.1);
+  color: var(--ihg-mork);
+  font: 700 0.6875rem/1 var(--ihg-rubrik);
+}
+
+/* Uppmaningen att klicka själv. */
+.ihg-gor {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: calc(14px * var(--t-radie-k, 1));
+  background: linear-gradient(135deg, rgb(var(--t-virke-2-rgb) / 0.32), rgb(var(--t-accent-rgb) / 0.14));
+  color: var(--o-6f3f17-accent-text-djup);
+  font: 600 0.8125rem/1.35 var(--ihg-rubrik);
+}
+.ihg-gor[hidden] { display: none; }
+.ihg-gor svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.ihg-framsteg {
+  position: relative;
+  height: 4px;
+  margin: 14px 0 12px;
+  border-radius: calc(99px * var(--t-radie-k, 1));
+  background: rgb(var(--t-blaeck-rgb) / 0.07);
+  overflow: hidden;
+}
+.ihg-framsteg i {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--ihg-barn-ljus), var(--ihg-barn));
+  transform-origin: left;
+  transform: scaleX(var(--a, 0));
+  transition: transform 0.6s var(--ihg-mjuk);
+}
+
+.ihg-knappar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ihg-knappar .ihg-tom { flex: 1; }
+.ihg-k {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ihg-mork);
+  font: 600 0.8125rem/1 var(--ihg-rubrik);
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.25s var(--ihg-mjuk), box-shadow 0.2s;
+}
+.ihg-k:hover { background: rgb(var(--t-blaeck-rgb) / 0.06); }
+.ihg-k:active { transform: scale(0.97); }
+.ihg-k:focus-visible { outline: 2px solid var(--ihg-barn); outline-offset: 2px; }
+.ihg-k[hidden] { display: none; }
+.ihg-k:disabled { opacity: 0.35; cursor: default; }
+.ihg-k--svag { padding: 0 10px; color: rgb(var(--t-blaeck-rgb) / 0.55); font-weight: 500; }
+.ihg-k--kant { box-shadow: inset 0 0 0 1px rgb(var(--t-blaeck-rgb) / 0.14); }
+.ihg-k--mork {
+  background: var(--t-kol);
+  color: var(--o-ihg-pa-kol);
+  box-shadow: 0 10px 22px -12px rgb(var(--t-skugga-rgb) / 0.8);
+}
+.ihg-k--mork:hover { background: #2c2822; }
+.ihg-k--barn {
+  background: linear-gradient(135deg, var(--ihg-barn-ljus), var(--ihg-barn));
+  color: var(--o-2a1a0b-pa-accent);
+  box-shadow: 0 10px 22px -12px rgb(var(--t-accent-djup-rgb) / 0.8);
+}
+.ihg-k--barn:hover { filter: brightness(1.04); background: linear-gradient(135deg, var(--ihg-barn-ljus), var(--ihg-barn)); }
+.ihg-k svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.ihg-tips {
+  margin: 10px 0 0;
+  color: rgb(var(--t-blaeck-rgb) / 0.45);
+  font-size: 0.6875rem;
+  text-align: center;
+}
+.ihg-tips kbd { min-width: 18px; height: 18px; font-size: 0.625rem; border-radius: 5px; }
+
+/* Bubblan skakar till när man klickar utanför. */
+.ihg-bubbla.skaka { animation: ihg-skaka 0.42s ease; }
+@keyframes ihg-skaka { 20% { translate: -6px 0; } 40% { translate: 5px 0; } 60% { translate: -3px 0; } 80% { translate: 2px 0; } }
+
+/* Letar efter elementet. */
+.ihg-letar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgb(var(--t-blaeck-rgb) / 0.6);
+  font-size: 0.8125rem;
+}
+.ihg-letar i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgb(var(--t-accent-rgb) / 0.25);
+  border-top-color: var(--ihg-barn);
+  animation: ihg-snurr 0.8s linear infinite;
+}
+@keyframes ihg-snurr { to { transform: rotate(360deg); } }
+
+/* Klart! */
+.ihg-klar-ikon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 0 14px;
+  border-radius: calc(18px * var(--t-radie-k, 1));
+  background: linear-gradient(135deg, var(--ihg-barn-ljus), var(--ihg-barn));
+  box-shadow: 0 14px 30px -14px rgb(var(--t-accent-djup-rgb) / 0.9);
+}
+.ihg-klar-ikon svg { width: 28px; height: 28px; fill: none; stroke: var(--o-2a1a0b-pa-accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* --- Muspekaren i autospel (videon) ------------------------------------ */
+.ihg-mus {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  width: 26px;
+  height: 26px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.35));
+}
+.ihg-mus.syns { opacity: 1; }
+.ihg-mus svg { width: 26px; height: 26px; }
+.ihg-mus::after {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: -14px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 3px solid var(--ihg-barn);
+  opacity: 0;
+}
+.ihg-mus.tryck::after { animation: ihg-tryck 0.6s var(--ihg-mjuk); }
+@keyframes ihg-tryck { 0% { opacity: 0.9; transform: scale(0.3); } 100% { opacity: 0; transform: scale(1.6); } }
+
+/* --- Hjälpknappen ---------------------------------------------------- */
+.ihg-knapp {
+  position: fixed;
+  left: calc(var(--sido, 264px) + 40px);
+  bottom: 22px;
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 16px 0 7px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--t-kol);
+  color: var(--o-ihg-pa-kol);
+  font: 600 0.8125rem/1 var(--ihg-rubrik);
+  letter-spacing: -0.01em;
+  box-shadow: 0 0 0 1px rgb(var(--t-glas-rgb) / 0.06) inset, 0 16px 34px -16px rgb(var(--t-skugga-rgb) / 0.85);
+  cursor: pointer;
+  transition: transform 0.35s var(--ihg-mjuk), translate 0.48s var(--ease-drawer, cubic-bezier(0.32, 0.72, 0, 1)), box-shadow 0.3s, opacity 0.3s var(--ease-out, ease-out), background-color 0.2s;
+}
+.ihg-knapp:hover { transform: translateY(-2px); }
+.ihg-knapp:active { transform: scale(0.97); }
+.ihg-knapp:focus-visible { outline: 2px solid var(--ihg-barn); outline-offset: 3px; }
+.ihg-knapp__ikon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--ihg-barn-ljus), var(--ihg-barn));
+  color: var(--o-2a1a0b-pa-accent);
+  font: 700 0.95rem/1 var(--ihg-rubrik);
+}
+.ihg-knapp__ikon svg.ihg-knapp__ring { position: absolute; inset: -4px; width: 40px; height: 40px; transform: rotate(-90deg); }
+.ihg-knapp__ring circle { fill: none; stroke-width: 2.5; }
+.ihg-knapp__ring circle:first-child { stroke: rgb(var(--t-virke-2-rgb) / 0.18); }
+.ihg-knapp__ring circle:last-child { stroke: var(--ihg-barn-ljus); stroke-linecap: round; transition: stroke-dashoffset 0.8s var(--ihg-mjuk); }
+.ihg-knapp[aria-expanded="true"] { box-shadow: 0 0 0 3px rgb(var(--t-accent-rgb) / 0.45), 0 16px 34px -16px rgb(var(--t-skugga-rgb) / 0.85); }
+[data-sido-dold] .ihg-knapp { left: 76px; }
+@media (max-width: 1100px) {
+  .ihg-knapp { left: 16px; bottom: 96px; }
+  [data-sido-dold] .ihg-knapp { left: 16px; }
+}
+@media (max-width: 640px) {
+  .ihg-knapp { height: 42px; padding: 0 7px; }
+  .ihg-knapp__text { display: none; }
+}
+/* Undan när presentationen, guiden eller en panel är öppen. */
+html:has(.mote) .ihg-knapp,
+html:has(.ihg) .ihg-knapp { opacity: 0; pointer-events: none; transform: translateY(12px); }
+@media (max-width: 1100px) { html:has(.ark) .ihg-knapp { opacity: 0; pointer-events: none; } }
+
+/* --- Guidemenyn ------------------------------------------------------- */
+.ihg-meny {
+  position: fixed;
+  left: calc(var(--sido, 264px) + 40px);
+  bottom: 80px;
+  z-index: 96;
+  display: flex;
+  flex-direction: column;
+  width: min(408px, calc(100vw - 32px));
+  max-height: min(720px, calc(100vh - 110px));
+  max-height: min(720px, calc(100dvh - 110px));
+  border-radius: calc(28px * var(--t-radie-k, 1));
+  background: var(--ihg-kram-2);
+  box-shadow: 0 0 0 1px rgb(var(--t-blaeck-rgb) / 0.08), 0 40px 90px -40px rgb(var(--t-skugga-rgb) / 0.8);
+  font-family: var(--ihg-sans);
+  color: var(--ihg-mork);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(14px) scale(0.97);
+  transform-origin: 30px 100%;
+  transition: opacity 0.3s var(--ihg-mjuk), transform 0.45s var(--ihg-mjuk);
+}
+.ihg-meny.syns { opacity: 1; transform: none; }
+[data-sido-dold] .ihg-meny { left: 76px; }
+@media (max-width: 1100px) {
+  .ihg-meny, [data-sido-dold] .ihg-meny { left: 16px; bottom: 150px; max-height: calc(100dvh - 180px); }
+}
+@media (max-width: 640px) {
+  .ihg-meny, [data-sido-dold] .ihg-meny { left: 8px; right: 8px; bottom: 8px; width: auto; max-height: calc(100dvh - 16px); border-radius: calc(26px * var(--t-radie-k, 1)); transform-origin: 50% 100%; }
+}
+.ihg-meny__topp {
+  position: relative;
+  padding: 22px 22px 18px;
+  background: radial-gradient(120% 140% at 100% 0%, rgb(var(--t-accent-rgb) / 0.38), transparent 55%), var(--t-kol);
+  color: var(--o-ihg-pa-kol);
+}
+.ihg-meny__topp small {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--ihg-barn-ljus);
+  font: 700 0.6875rem/1 var(--ihg-rubrik);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.ihg-meny__topp h2 { margin: 0; font: 600 1.375rem/1.2 var(--ihg-rubrik); letter-spacing: -0.03em; }
+.ihg-meny__topp p { margin: 6px 0 0; color: rgb(var(--t-pa-mork-rgb) / 0.68); font-size: 0.8125rem; line-height: 1.45; }
+.ihg-meny__topp .ihg-x { position: absolute; top: 16px; right: 16px; color: rgb(var(--t-pa-mork-rgb) / 0.7); }
+.ihg-meny__topp .ihg-x:hover { background: rgb(var(--t-glas-rgb) / 0.1); color: var(--t-pa-kol-vit); }
+.ihg-meny__framsteg { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+.ihg-meny__framsteg span { flex: 1; height: 6px; border-radius: calc(99px * var(--t-radie-k, 1)); background: rgb(var(--t-glas-rgb) / 0.12); overflow: hidden; }
+.ihg-meny__framsteg span i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--ihg-barn-ljus), var(--ihg-barn)); width: calc(var(--a, 0) * 100%); transition: width 0.8s var(--ihg-mjuk); }
+.ihg-meny__framsteg b { font: 600 0.75rem/1 var(--ihg-rubrik); color: rgb(var(--t-pa-mork-rgb) / 0.85); font-variant-numeric: tabular-nums; }
+
+.ihg-meny__kropp { flex: 1; min-height: 0; overflow: auto; padding: 14px 12px 16px; overscroll-behavior: contain; scrollbar-width: thin; }
+.ihg-har {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 0 0 14px;
+  padding: 14px;
+  border: 0;
+  border-radius: calc(20px * var(--t-radie-k, 1));
+  background: linear-gradient(135deg, var(--ihg-barn-ljus), var(--ihg-barn));
+  color: var(--o-2a1a0b-pa-accent);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 14px 30px -18px rgb(var(--t-accent-djup-rgb) / 0.9);
+  transition: transform 0.3s var(--ihg-mjuk), filter 0.2s;
+}
+.ihg-har:hover { transform: translateY(-1px); filter: brightness(1.03); }
+.ihg-har__ikon { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: calc(14px * var(--t-radie-k, 1)); background: rgb(var(--t-blaeck-rgb) / 0.9); }
+.ihg-har__ikon svg { width: 20px; height: 20px; fill: none; stroke: var(--ihg-barn-ljus); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ihg-har span:not(.ihg-har__ikon) { flex: 1; min-width: 0; }
+.ihg-har b { display: block; font: 600 0.9375rem/1.25 var(--ihg-rubrik); }
+.ihg-har small { display: block; margin-top: 2px; font-size: 0.75rem; opacity: 0.75; }
+
+.ihg-grupp { margin: 6px 0 14px; }
+.ihg-grupp > p {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 8px 6px;
+  color: rgb(var(--t-blaeck-rgb) / 0.5);
+  font: 700 0.6875rem/1 var(--ihg-rubrik);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.ihg-rad {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px;
+  border: 0;
+  border-radius: calc(16px * var(--t-radie-k, 1));
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.ihg-rad:hover, .ihg-rad:focus-visible { background: var(--t-yta); outline: none; box-shadow: 0 8px 20px -16px rgb(var(--t-skugga-rgb) / 0.6); }
+.ihg-rad:disabled { cursor: default; opacity: 0.55; }
+.ihg-rad:disabled:hover { background: transparent; box-shadow: none; }
+.ihg-rad__ikon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: calc(13px * var(--t-radie-k, 1));
+  background: var(--t-yta);
+  box-shadow: inset 0 0 0 1px rgb(var(--t-blaeck-rgb) / 0.08);
+}
+.ihg-rad__ikon svg { width: 18px; height: 18px; fill: none; stroke: var(--t-accent-djup); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.ihg-rad--klar .ihg-rad__ikon { background: linear-gradient(135deg, var(--o-a7ecc2-ton), #6fd49a); box-shadow: none; }
+.ihg-rad--klar .ihg-rad__ikon svg { stroke: var(--o-134a2b-txt); }
+.ihg-rad__text { flex: 1; min-width: 0; }
+.ihg-rad__text b { display: block; font: 600 0.875rem/1.25 var(--ihg-rubrik); letter-spacing: -0.01em; }
+.ihg-rad__text small { display: block; margin-top: 2px; color: rgb(var(--t-blaeck-rgb) / 0.55); font-size: 0.75rem; line-height: 1.35; }
+.ihg-rad__tid { flex: none; color: rgb(var(--t-blaeck-rgb) / 0.45); font: 600 0.6875rem/1 var(--ihg-rubrik); font-variant-numeric: tabular-nums; }
+.ihg-meny__fot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 12px 14px 14px;
+  border-top: 1px solid rgb(var(--t-blaeck-rgb) / 0.07);
+  background: var(--ihg-kram);
+}
+.ihg-meny__fot a, .ihg-meny__fot button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgb(var(--t-blaeck-rgb) / 0.12);
+  color: var(--ihg-mork);
+  font: 600 0.75rem/1 var(--ihg-rubrik);
+  text-decoration: none;
+  cursor: pointer;
+}
+.ihg-meny__fot a:hover, .ihg-meny__fot button:hover { background: var(--t-yta); }
+.ihg-meny__fot svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ihg-meny__fot .ihg-hoger { margin-left: auto; color: rgb(var(--t-blaeck-rgb) / 0.55); box-shadow: none; }
+.ihg-meny__las { margin: 0 8px 12px; padding: 10px 12px; border-radius: calc(14px * var(--t-radie-k, 1)); background: rgb(var(--t-accent-rgb) / 0.12); color: var(--o-6f3f17-accent-text-djup); font-size: 0.75rem; line-height: 1.45; }
+
+/* --- Välkomstkortet -------------------------------------------------- */
+.ihg-hej {
+  position: fixed;
+  left: calc(var(--sido, 264px) + 40px);
+  bottom: 80px;
+  z-index: 96;
+  width: min(330px, calc(100vw - 32px));
+  padding: 18px;
+  border-radius: calc(24px * var(--t-radie-k, 1));
+  background: var(--ihg-kram);
+  box-shadow: 0 0 0 1px rgb(var(--t-blaeck-rgb) / 0.07), 0 30px 70px -30px rgb(var(--t-skugga-rgb) / 0.75);
+  font-family: var(--ihg-sans);
+  color: var(--ihg-mork);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.4s var(--ihg-mjuk), transform 0.5s var(--ihg-mjuk);
+}
+.ihg-hej.syns { opacity: 1; transform: none; }
+.ihg-hej b { display: block; margin: 10px 0 4px; font: 600 1.0625rem/1.25 var(--ihg-rubrik); letter-spacing: -0.02em; }
+.ihg-hej p { margin: 0 0 14px; color: rgb(var(--t-blaeck-rgb) / 0.7); font-size: 0.8125rem; line-height: 1.5; }
+.ihg-hej .ihg-knappar { justify-content: flex-end; }
+.ihg-hej__vink { display: grid; place-items: center; width: 40px; height: 40px; border-radius: calc(14px * var(--t-radie-k, 1)); background: linear-gradient(135deg, var(--ihg-barn-ljus), var(--ihg-barn)); }
+.ihg-hej__vink svg { width: 20px; height: 20px; fill: none; stroke: var(--o-2a1a0b-pa-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+[data-sido-dold] .ihg-hej { left: 76px; }
+@media (max-width: 1100px) { .ihg-hej, [data-sido-dold] .ihg-hej { left: 16px; bottom: 150px; } }
+
+/* --- Mobil: bubblan som ett kort i kanten ------------------------------- */
+@media (max-width: 640px) {
+  .ihg-bubbla, .ihg-bubbla--mitt { width: calc(100vw - 20px); padding: 16px 16px 12px; border-radius: calc(22px * var(--t-radie-k, 1)); }
+  .ihg-bubbla h3 { font-size: 1.0625rem; }
+  .ihg-bubbla--mitt h3 { font-size: 1.25rem; }
+  .ihg-text { font-size: 0.875rem; }
+  .ihg-tips { display: none; }
+  .ihg-k { min-height: 40px; }
+}
+
+/* --- Lugn rörelse ------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .ihg-ring::before, .ihg-ring::after, .ihg-skylt.syns, .ihg-bubbla--ny .ihg-bubbla__inne, .ihg-bubbla.skaka { animation: none; }
+  .ihg-hal, .ihg-ring, .ihg-bubbla, .ihg-skylt, .ihg-meny, .ihg-hej, .ihg-knapp, .ihg-framsteg i { transition: none !important; }
+}
+@media print { .ihg, .ihg-knapp, .ihg-meny, .ihg-hej { display: none !important; } }
+/* Guiden döljs när sökpaletten eller ett ark är öppet */
+html[data-palett-oppen] .ihg-knapp, html[data-palett-oppen] .ihg-hej, html[data-ark-oppen] .ihg-knapp, html[data-ark-oppen] .ihg-hej { opacity: 0 !important; pointer-events: none !important; transition: opacity .2s; }
+.ihg-hej p b { display: inline; margin: 0; font: inherit; font-weight: 700; letter-spacing: 0; color: var(--ihg-mork, var(--t-text)); }
+
+/* --- Knappen på menyns kant (2026-10-29) --------------------------------
+   På dator sitter guideknappen nere på samma kant som menyknappen: mitt på
+   kanten mellan menyn och sidan när menyn är utfälld, och längst ner i rälsen
+   när den är infälld. Den glider dit med menyns tid och kurva (translate, inte
+   left), så att den aldrig ligger över innehållet. Menyn och välkomstkortet
+   öppnas ur knappen. */
+@media (min-width: 1101px) {
+  body { --ihg-x: calc(var(--ram, 12px) * 1.5 + var(--sido, 264px)); --ihg-x-dold: calc(var(--ram, 12px) / 2 + 26px); }
+  .ihg-knapp, [data-sido-dold] .ihg-knapp {
+    left: calc(var(--ihg-x) - 18px); bottom: calc(var(--ram, 12px) + 16px);
+    width: 36px; height: 36px; padding: 0; gap: 0; justify-content: center;
+    background: linear-gradient(160deg, var(--t-yta), var(--o-fff4e4-gradde)); color: var(--t-accent-djup);
+    box-shadow: 0 0 0 1px rgb(var(--t-koppar-rgb) / 0.35), inset 0 1px 0 var(--t-glans), 0 10px 22px -12px rgb(var(--t-accent-djup-rgb) / 0.6);
+  }
+  .ihg-knapp__text { display: none; }
+  .ihg-knapp__ikon { width: 28px; height: 28px; font-size: 0.85rem; }
+  .ihg-knapp__ikon svg.ihg-knapp__ring { inset: -4px; width: 36px; height: 36px; }
+  .ihg-knapp:hover { transform: scale(1.06); }
+  .ihg-knapp:active { transform: scale(0.94); transition-duration: 0.12s; }
+  .ihg-knapp[aria-expanded="true"] { box-shadow: 0 0 0 2px rgb(var(--t-accent-rgb) / 0.6), 0 10px 22px -12px rgb(var(--t-accent-djup-rgb) / 0.6); }
+  [data-sido-dold] .ihg-knapp, [data-sido-dold] .ihg-meny, [data-sido-dold] .ihg-hej { translate: calc(var(--ihg-x-dold) - var(--ihg-x)) 0; }
+  /* Menyn och välkomstkortet växer ut ur knappen, till höger om den */
+  .ihg-meny, [data-sido-dold] .ihg-meny, .ihg-hej, [data-sido-dold] .ihg-hej { left: calc(var(--ihg-x) + 30px); bottom: calc(var(--ram, 12px) + 4px); transform-origin: 0 100%; }
+  .ihg-meny, .ihg-hej { transition: opacity 0.24s var(--ease-out, ease-out), transform 0.36s var(--ihg-mjuk), translate var(--glid, .46s) var(--ease-drawer, cubic-bezier(0.32, 0.72, 0, 1)); }
+  .ihg-hej { transform: translateY(8px) scale(0.96); }
+  /* Rälsens nedersta ikon hamnar aldrig under knappen */
+  body:has(.ihg-knapp) .sido-rals__halva--ner { padding-bottom: 46px; }
+}
+/* Mobil och platta: knappen ovanför bottenmenyn, och sidans slut hamnar ovanför knappen */
+@media (max-width: 1100px) {
+  body:has(.ihg-knapp) .vy:not(:has(.ch)) { padding-bottom: 156px; }
+  .ihg-hej { transform-origin: 20px 100%; transform: translateY(8px) scale(0.96); }
+}
+/* Undan när kontomenyn eller chattfönstret ligger i vägen */
+html[data-konto-oppen] .ihg-knapp, html[data-konto-oppen] .ihg-hej, body:has(.chf:not([data-undan])) .ihg-hej { opacity: 0; pointer-events: none; }
+@media (max-width: 1100px) { body:has(.chf:not([data-undan])) .ihg-knapp { opacity: 0; pointer-events: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .ihg-knapp, .ihg-meny, .ihg-hej { translate: none !important; transform: none !important; transition: opacity 0.15s linear !important; }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 1101px) {
+  [data-sido-dold] .ihg-knapp { left: calc(var(--ihg-x-dold) - 18px); }
+  [data-sido-dold] .ihg-meny, [data-sido-dold] .ihg-hej { left: calc(var(--ihg-x-dold) + 30px); }
+}
+
+/* Rättningsrunda tema (2026-10-29): Office – vit text på guidens accentknappar och märken */
+:root[data-tema="office"] :is(.ihg-k--barn, .ihg-knapp__ikon, .ihg-hej__vink, .ihg-klar-ikon, .ihg-har) { --ihg-barn-ljus: var(--t-knapp-topp); }
+
+/* Rälsen (2026-10-29): ?-knappen ser ut som rälsens övriga ikoner när menyn är infälld – ingen egen ring eller
+   platta, bara en tunn cirkel som fylls vid hovring, så att den hör till listen */
+@media (min-width: 1101px) {
+  [data-sido-dold] .ihg-knapp { margin-left: 1px; width: 34px; height: 34px; background: none; color: var(--text-2, var(--t-text-2));
+    box-shadow: inset 0 0 0 1px rgb(var(--t-koppar-rgb) / .28); }
+  [data-sido-dold] .ihg-knapp:hover, [data-sido-dold] .ihg-knapp:focus-visible { transform: none; background: rgb(var(--t-glas-rgb) / .95); color: var(--t-accent-djup); }
+  [data-sido-dold] .ihg-knapp__ikon { width: 34px; height: 34px; background: none !important; box-shadow: none !important; color: inherit; font-size: .8rem; }
+  [data-sido-dold] .ihg-knapp__ikon::before, [data-sido-dold] .ihg-knapp__ikon::after, [data-sido-dold] .ihg-knapp__ring { display: none !important; }
+}
+
+/* Rälsen, sista finslipningen (2026-10-29): menyknappen och chattknappen lika stora som rälsens ikoner (34 px) och
+   i samma tunna stil som ?-knappen, lika luft (8 px) runt dem, och nedre halvan räknar med ?-knappen så att ingen
+   ikon hamnar under den. Rälsen tonar in i takt med menyn (app.js sattSido).
+   Obs: blocket skriver över grund.css ("Knappen infälld: alltid 40 × 40") – den infällda menyknappen är 34 px.
+   Rälsens radhöjder sätts längre ner (html body .sido-rals, 42/54 px). */
+@media (min-width: 1101px) {
+  html[data-sido-dold] body .sido-kant .sido-knapp { width: 34px; height: 34px; margin: -17px 0 0 -17px; }
+  html[data-sido-dold] body .sido-kant .sido-knapp, .chf-ikon[data-i-docka], .chf-ikon[data-i-docka]:hover {
+    background: rgb(var(--t-glas-rgb) / .9); box-shadow: inset 0 0 0 1px rgb(var(--t-koppar-rgb) / .28); }
+  html[data-sido-dold] body .sido-kant .sido-knapp:hover, .chf-ikon[data-i-docka]:hover { background: rgb(var(--t-glas-rgb)); box-shadow: inset 0 0 0 1px rgb(var(--t-accent-rgb) / .55); }
+  html[data-sido-dold] body .sido-kant .sido-knapp svg { width: 16px; height: 16px; }
+  .chf-ikon[data-i-docka] { width: 34px; height: 34px; margin: -9px 0 0 3px; }
+  .chf-ikon[data-i-docka] .emo-ik { width: 16px; height: 16px; }
+  .chf-ikon[data-i-docka] .ch-olast { top: -2px; right: -3px; min-width: 15px; height: 15px; padding: 0 4px; border-radius: 8px; background: var(--virke, var(--t-accent-mellan)); color: var(--t-pa-kol-vit);
+    box-shadow: 0 0 0 2px var(--vx-fbf7f0); font: 600 9px/15px var(--rubrik, sans-serif); }
+  html body .sido-rals .sido-rals__halva--ner { padding-top: 0; padding-bottom: 0; }
+  html[data-sido-dold] body:has(.chf-ikon, .chf-dock) .sido-rals .sido-rals__halva--ner, html[data-chatt-dockad] body .sido-rals .sido-rals__halva--ner { padding-top: 42px; }
+  html body:has(.ihg-knapp) .sido-rals .sido-rals__halva--ner { padding-bottom: 38px; }
+  .sido-rals a:hover { transform: translateY(-1px); }
+  .sido-rals a:active { transform: scale(.92); }
+}
+@media (min-width: 1101px) and (max-height: 760px) {
+  .sido-rals__halva { gap: 2px; }
+  .sido-rals__delare { margin: 2px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .sido-rals a:hover { transform: none; } }
+
+/* Toppraden när menyn är infälld (2026-10-29): sökfältet, Ny och kontot lika höga (44 px) och raden börjar i
+   samma höjd som menylisten, så att listen och raden står i linje upptill */
+@media (min-width: 1101px) {
+  html[data-sido-dold] body .topp { height: 56px; margin-top: 0; align-items: flex-start; }
+  html[data-sido-dold] body .topp .sok, html[data-sido-dold] body .topp > .knapp { height: 44px; min-height: 44px; }
+  html[data-sido-dold] body .topp__konto { width: 44px; height: 44px; }
+  html[data-sido-dold] body .topp__konto .avatar { width: 37px; height: 37px; font-size: .74rem; }
+}
+/* Utfälld meny (2026-10-29): ?-knappen står inne i menyns fot, i rad med Hemsidan och Logga ut och i samma tunna
+   stil som i rälsen, i stället för att hänga över menyns kant */
+@media (min-width: 1101px) {
+  html:not([data-sido-dold]) .ihg-knapp { margin-left: calc(-1 * (var(--ram, 12px) / 2 + 37px)); width: 34px; height: 34px; background: none; color: var(--text-2, var(--t-text-2));
+    box-shadow: inset 0 0 0 1px rgb(var(--t-koppar-rgb) / .28); }
+  html:not([data-sido-dold]) .ihg-knapp:hover, html:not([data-sido-dold]) .ihg-knapp:focus-visible { transform: none; background: rgb(var(--t-glas-rgb) / .95); color: var(--t-accent-djup); }
+  html:not([data-sido-dold]) .ihg-knapp__ikon { width: 34px; height: 34px; background: none !important; box-shadow: none !important; color: inherit; font-size: .8rem; }
+  html:not([data-sido-dold]) .ihg-knapp__ikon::before, html:not([data-sido-dold]) .ihg-knapp__ikon::after, html:not([data-sido-dold]) .ihg-knapp__ring { display: none !important; }
+  .ihg-knapp { transition: margin-left .48s var(--ease-drawer, cubic-bezier(.32, .72, 0, 1)), bottom .48s var(--ease-drawer, cubic-bezier(.32, .72, 0, 1)), translate .48s var(--ease-drawer, cubic-bezier(.32, .72, 0, 1)), background-color .2s ease, color .2s ease, box-shadow .2s ease, opacity .2s ease; }
+}
+@media (min-width: 1101px) {
+  /* Foten lämnar plats åt ?-knappen till höger; länkarna delar resten lika */
+  html:not([data-sido-dold]) body:has(.ihg-knapp) .sido .sido__smalt { padding-right: 42px; gap: 2px; }
+  html:not([data-sido-dold]) body:has(.ihg-knapp) .sido .sido__smalt > a, html:not([data-sido-dold]) body:has(.ihg-knapp) .sido .sido__smalt > button { flex: 1 1 0; min-width: 0; justify-content: center; padding: 8px 6px; white-space: nowrap; }
+}
+
+/* Kontot längst ner i menylisten när menyn är infälld (2026-10-29): samma runda 34 px-knapp som rälsens ikoner,
+   ?-knappen står ovanför, och toppraden och kontot kommer in i takt med menyn (app.js sattSido) */
+@media (min-width: 1101px) {
+  html[data-sido-dold] body .topp__konto { position: fixed; z-index: 40; left: calc(var(--ram, 12px) / 2 + 9px); bottom: calc(var(--ram, 12px) + 16px); width: 34px; height: 34px; margin: 0; border-radius: 50%; }
+  html[data-sido-dold] body .topp__konto .avatar { width: 28px; height: 28px; font-size: .6rem; box-shadow: 0 0 0 2px var(--t-yta), 0 0 0 3px rgb(var(--t-koppar-rgb) / .35); }
+  html[data-sido-dold] body .topp__konto:hover .avatar, html[data-sido-dold] body .topp__konto:focus-visible .avatar { box-shadow: 0 0 0 2px var(--t-yta), 0 0 0 3.5px rgb(var(--t-accent-rgb) / .7); }
+  html[data-sido-dold] body .topp__konto .avatar .narvaro-prick { width: 9px; height: 9px; right: -2px; bottom: -2px; }
+  /* toppraden över listen (z 36), annars hamnar kontoknappen under listens glas; själva raden släpper igenom klick */
+  html[data-sido-dold] body .topp { z-index: 37; pointer-events: none; }
+  html[data-sido-dold] body .topp > * { pointer-events: auto; }
+  html[data-sido-dold] .ihg-knapp { bottom: calc(var(--ram, 12px) + 16px + 44px); }
+  html[data-sido-dold] body:has(.ihg-knapp) .sido-rals .sido-rals__halva--ner { padding-bottom: 82px; }
+}
+
+/* Utfälld meny (2026-10-29): ?-knappen som en lugn rund knapp i samma stil som kontokortets pilknapp (grå platta,
+   ingen ring), 32 px och mitt i höjd med Hemsidan och Logga ut */
+@media (min-width: 1101px) {
+  html:not([data-sido-dold]) .ihg-knapp { width: 32px; height: 32px; margin-bottom: -2px; background: rgb(var(--t-blaeck-rgb) / .05); box-shadow: none; color: var(--text-2, var(--t-text-2)); }
+  html:not([data-sido-dold]) .ihg-knapp__ikon { width: 32px; height: 32px; }
+  html:not([data-sido-dold]) .ihg-knapp:hover, html:not([data-sido-dold]) .ihg-knapp:focus-visible { background: var(--t-accent-ljus, rgb(var(--t-accent-rgb) / .18)); color: var(--t-accent-djup); box-shadow: none; }
+}
+
+/* Menyns fot (2026-10-29): Hemsidan, Logga ut och ?-knappen som en rad likadana knappar – samma höjd (34 px),
+   samma ljusa platta och samma hovring, med lika luft emellan */
+@media (min-width: 1101px) {
+  html:not([data-sido-dold]) body:has(.ihg-knapp) .sido .sido__smalt { padding: 0 48px 0 0; gap: 6px; }
+  html:not([data-sido-dold]) body .sido .sido__smalt > a, html:not([data-sido-dold]) body .sido .sido__smalt > button {
+    height: 32px; padding: 0 6px; border-radius: 16px; background: rgb(var(--t-blaeck-rgb) / .045); color: var(--text-2, var(--t-text-2)); gap: 5px;
+    transition: background-color .2s ease, color .2s ease, transform .16s var(--ease-out, ease); }
+  html:not([data-sido-dold]) body .sido .sido__smalt > a:hover, html:not([data-sido-dold]) body .sido .sido__smalt > button:hover,
+  html:not([data-sido-dold]) .ihg-knapp:hover, html:not([data-sido-dold]) .ihg-knapp:focus-visible { background: var(--t-accent-ljus, rgb(var(--t-accent-rgb) / .18)); color: var(--t-accent-djup); }
+  html:not([data-sido-dold]) body .sido .sido__smalt > a:active, html:not([data-sido-dold]) body .sido .sido__smalt > button:active, html:not([data-sido-dold]) .ihg-knapp:active { transform: scale(.96); }
+  html:not([data-sido-dold]) .ihg-knapp { width: 32px; height: 32px; margin-left: calc(-1 * (var(--ram, 12px) / 2 + 36px)); background: rgb(var(--t-blaeck-rgb) / .045); }
+  html:not([data-sido-dold]) .ihg-knapp__ikon { width: 32px; height: 32px; font-size: .78rem; }
+  html:not([data-sido-dold]) body .sido .sido__smalt > a, html:not([data-sido-dold]) body .sido .sido__smalt > button { font-size: .77rem !important; letter-spacing: -.01em; padding: 0 3px !important; gap: 4px !important; height: 32px !important; justify-content: center; color: var(--text-2, var(--t-text-2)) !important; }
+  html:not([data-sido-dold]) body .sido .sido__smalt .i { width: 14px; height: 14px; flex: none; }
+}
+@media (min-width: 1101px) { html:not([data-sido-dold]) body .sido .sido__smalt > a:hover, html:not([data-sido-dold]) body .sido .sido__smalt > button:hover { color: var(--t-accent-djup) !important; } }
+
+/* Kontokortet i samma familj som raden under (2026-10-29): samma ljusa platta utan skugga, 8 px inre luft så att
+   avataren och pilknappen står i linje med Hemsidan och ?-knappen, pilknappen lika stor (32 px) som ?-knappen */
+@media (min-width: 1101px) {
+  html:not([data-sido-dold]) body .sido .anv { padding: 8px !important; border-radius: 18px !important; border: 0; background: rgb(var(--t-blaeck-rgb) / .045); box-shadow: none;
+    transition: background-color .2s ease, transform .16s var(--ease-out, ease); }
+  html:not([data-sido-dold]) body .sido .anv:hover { background: var(--t-accent-ljus, rgb(var(--t-accent-rgb) / .18)); box-shadow: none; transform: none; }
+  html:not([data-sido-dold]) body .sido .anv:active { transform: scale(.98); }
+  html:not([data-sido-dold]) body .sido .anv .avatar { width: 36px !important; height: 36px !important; }
+  html:not([data-sido-dold]) body .sido .anv > span.anv__chevron { flex: 0 0 32px; width: 32px; height: 32px; background: var(--t-yta); box-shadow: none; color: var(--text-2, var(--t-text-2)); }
+  html:not([data-sido-dold]) body .sido .anv:hover > span.anv__chevron { background: var(--t-yta); color: var(--t-accent-djup); }
+  html:not([data-sido-dold]) body .sido .sido__smalt { margin-top: 2px; }
+}
+
+/* Rälsen (2026-10-29): ?-knappen precis som rälsens ikoner – ingen cirkel, samma färg och storlek som
+   linjeikonerna, rak och lugn glyf, och samma rundade hovring som de andra */
+@media (min-width: 1101px) {
+  html[data-sido-dold] .ihg-knapp, html[data-sido-dold] .ihg-knapp:hover, html[data-sido-dold] .ihg-knapp:focus-visible { background: transparent; box-shadow: none; transform: none; color: var(--text-2, var(--t-text-2)); animation: none; }
+  html[data-sido-dold] .ihg-knapp:hover, html[data-sido-dold] .ihg-knapp:focus-visible { background: rgb(var(--t-glas-rgb) / .95); color: var(--text, var(--t-text)); }
+  html[data-sido-dold] .ihg-knapp:active { transform: scale(.92); }
+  html[data-sido-dold] .ihg-knapp__ikon { font: 600 17px/1 var(--sans, sans-serif) !important; color: inherit !important; transform: none !important; animation: none !important; padding-top: 1px; }
+}
+
+/* Guideknappen på dator: boken (.ihg-knapp__bok, se slutet av filen) i samma stil som menyns ikoner. Rälsens nedre ikoner slutar ovanför
+   ?-knappen och kontot (marginal i stället för inre luft, så att en rullande lista aldrig hamnar under dem). */
+@media (min-width: 1101px) {
+  html body .ihg-knapp .ihg-knapp__ikon { font-size: 0 !important; color: inherit !important; }
+  html[data-sido-dold] body .sido-rals .sido-rals__halva--ner { padding-bottom: 0 !important; margin-bottom: 84px; }
+}
+
+/* Rälsen (2026-10-29): Översikt visas som Legohus husmärke högst upp i listen, större än de andra ikonerna, så att
+   listens tomma topp används; resten av den övre halvan står kvar nedtill mot menyknappen */
+@media (min-width: 1101px) {
+  html body .sido-rals .sido-rals__halva--upp { margin-top: 46px; }
+  html body .sido-rals .sido-rals__halva--upp > a[data-vy="oversikt"] { position: absolute; top: -10px; left: 50%; width: 42px; height: 42px; margin-left: -21px; }
+  html body .sido-rals .sido-rals__halva--upp > a[data-vy="oversikt"] + * { margin-top: auto; }
+  html body .sido-rals a[data-vy="oversikt"] .i { width: 26px; height: 26px; stroke: none; fill: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 -14 272 272'%3E%3Cpolygon points='0 112 145 0 260 103 260 129 145 27 0 138'/%3E%3Cpolygon points='30 100 60 100 60 252 30 252'/%3E%3Cpolygon points='95 80 125 80 125 252 95 252'/%3E%3Cpolygon points='95 222 260 222 260 252 95 252'/%3E%3Cpolygon points='170 138 192 138 192 160 170 160'/%3E%3Cpolygon points='198 138 220 138 220 160 198 160'/%3E%3Cpolygon points='170 166 192 166 192 188 170 188'/%3E%3Cpolygon points='198 166 220 166 220 188 198 188'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 -14 272 272'%3E%3Cpolygon points='0 112 145 0 260 103 260 129 145 27 0 138'/%3E%3Cpolygon points='30 100 60 100 60 252 30 252'/%3E%3Cpolygon points='95 80 125 80 125 252 95 252'/%3E%3Cpolygon points='95 222 260 222 260 252 95 252'/%3E%3Cpolygon points='170 138 192 138 192 160 170 160'/%3E%3Cpolygon points='198 138 220 138 220 160 198 160'/%3E%3Cpolygon points='170 166 192 166 192 188 170 188'/%3E%3Cpolygon points='198 166 220 166 220 188 198 188'/%3E%3C/svg%3E") center / contain no-repeat; background: currentColor; }
+  html body .sido-rals a[data-vy="oversikt"] .i > * { display: none; }
+  html body .sido-rals a[data-vy="oversikt"]:not(.aktiv) { color: var(--t-accent-djup, var(--virke-djup)); }
+}
+
+/* Rälsen med få sidor (t.ex. admin, 2026-10-29): avdelaren efter Översikt (som nu är loggan upptill) döljs så att
+   ingen ensam linje svävar, och halvor med få ikoner får mer luft mellan ikonerna så att listen inte ser tom ut */
+@media (min-width: 1101px) {
+  html body .sido-rals .sido-rals__halva--upp > a[data-vy="oversikt"] + .sido-rals__delare { display: none; }
+  html body .sido-rals .sido-rals__halva--upp > a[data-vy="oversikt"] + .sido-rals__delare + * { margin-top: auto; }
+  html body .sido-rals:not(:has(.sido-rals__halva > a:nth-of-type(6))) .sido-rals__halva { gap: 10px; }
+  html body .sido-rals:not(:has(.sido-rals__halva > a:nth-of-type(6))) .sido-rals__delare { margin: 2px 0; }
+}
+
+/* Symmetri (2026-10-29) ----------------------------------------------------------------------------------
+   1. Menyns fot med tre knappar (admin): Återställ är en rund 32 px-knapp som ?-knappen, och Hemsidan och
+      Logga ut delar resten lika – utan ikon, så att texten ryms hel.
+   2. Rälsen: menyknappen står lika långt från ikonerna ovanför och under som ikonerna från varandra
+      (mittraden = knappen + två mellanrum); den dockade chattens plats under knappen är oförändrad.
+   3. Platta med synlig sidomeny (901–1100 px): ?-knappen står rund i kontokortets rad i stället för över kortet,
+      och menyn och välkomstkortet öppnas till höger om sidomenyn.
+   4. Guidemenyns knapp har samma inre luft som raderna under, så ikonerna står i samma spalt.
+   5. Rundturens stängknapp ryms i rubrikraden. */
+@media (min-width: 1101px) {
+  html:not([data-sido-dold]) body .sido .sido__smalt > button.sido__aterstall { flex: 0 0 32px; width: 32px; min-width: 32px; padding: 0 !important; }
+  html:not([data-sido-dold]) body .sido .sido__smalt:has(> .sido__aterstall) { gap: 4px; padding-right: 44px; }
+  html:not([data-sido-dold]) body .sido .sido__smalt:has(> .sido__aterstall) > :not(.sido__aterstall) .i { display: none; }
+
+  html body .sido-rals { grid-template-rows: minmax(0, 1fr) 42px minmax(0, 1fr); }
+  html body .sido-rals:not(:has(.sido-rals__halva > a:nth-of-type(6))) { grid-template-rows: minmax(0, 1fr) 54px minmax(0, 1fr); }
+  html[data-sido-dold] body:has(.chf-ikon, .chf-dock) .sido-rals .sido-rals__halva--ner, html[data-chatt-dockad] body .sido-rals .sido-rals__halva--ner { padding-top: 46px; }
+  html[data-sido-dold] body:has(.chf-ikon, .chf-dock) .sido-rals:not(:has(.sido-rals__halva > a:nth-of-type(6))) .sido-rals__halva--ner,
+  html[data-chatt-dockad] body .sido-rals:not(:has(.sido-rals__halva > a:nth-of-type(6))) .sido-rals__halva--ner { padding-top: 40px; }
+}
+@media (min-width: 1101px) and (max-height: 760px) {
+  html body .sido-rals { grid-template-rows: minmax(0, 1fr) 38px minmax(0, 1fr); }
+  html[data-sido-dold] body:has(.chf-ikon, .chf-dock) .sido-rals .sido-rals__halva--ner, html[data-chatt-dockad] body .sido-rals .sido-rals__halva--ner { padding-top: 48px; }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  body:has(.ihg-knapp) .sido .anv { width: calc(100% - 40px); }
+  .ihg-knapp, [data-sido-dold] .ihg-knapp { left: calc(var(--ram, 12px) + var(--sido, 264px) - 44px); bottom: calc(var(--ram, 12px) + 64px);
+    width: 32px; height: 32px; padding: 0; gap: 0; justify-content: center; background: none; box-shadow: none; }
+  .ihg-knapp__text { display: none; }
+  .ihg-meny, [data-sido-dold] .ihg-meny, .ihg-hej, [data-sido-dold] .ihg-hej { left: calc(var(--ram, 12px) + var(--sido, 264px) + 12px); bottom: var(--ram, 12px); }
+}
+.ihg-meny .ihg-har { padding-inline: 10px; }
+.ihg-bubbla__topp > .ihg-x { width: 28px; height: 28px; margin: 0; }
+
+/* Infälld meny (2026-10-29): sök och Ny flyttar från toppraden in i listen som två runda ikoner under Legohus-märket
+   (förstoringsglas och plus). Toppraden blir då tom och tar ingen plats – sidan börjar högst upp, i linje med listen. */
+@media (min-width: 1101px) {
+  html[data-sido-dold] body .topp { height: 0; min-height: 0; margin: 0; padding: 0; overflow: visible; }
+  html[data-sido-dold] body .topp > :not(.sok):not(.knapp):not(.topp__konto) { display: none; }
+  html[data-sido-dold] body .topp .sok, html[data-sido-dold] body .topp > .knapp {
+    position: fixed; z-index: 40; left: calc(var(--ram, 12px) / 2 + 9px); width: 34px; min-width: 0; height: 34px; min-height: 0; margin: 0; padding: 0;
+    display: grid; place-items: center; gap: 0; border: 0; border-radius: 50%; font-size: 0; line-height: 0; cursor: pointer; }
+  html[data-sido-dold] body .topp .sok { top: calc(var(--ram, 12px) + 56px); background: rgb(var(--t-glas-rgb) / .9); color: var(--text-2, var(--t-text-2)); box-shadow: inset 0 0 0 1px rgb(var(--t-koppar-rgb) / .28); }
+  html[data-sido-dold] body .topp > .knapp { top: calc(var(--ram, 12px) + 98px); box-shadow: 0 6px 14px -8px rgb(var(--t-accent-djup-rgb) / .55); }
+  html[data-sido-dold] body .topp .sok > :not(svg), html[data-sido-dold] body .topp > .knapp > :not(svg) { display: none; }
+  html[data-sido-dold] body .topp .sok svg, html[data-sido-dold] body .topp > .knapp svg { width: 17px; height: 17px; margin: 0; }
+  html[data-sido-dold] body .topp .sok:hover { background: rgb(var(--t-glas-rgb)); color: var(--t-accent-djup); box-shadow: inset 0 0 0 1px rgb(var(--t-accent-rgb) / .55); }
+  html[data-sido-dold] body .topp .sok:active, html[data-sido-dold] body .topp > .knapp:active { transform: scale(.92); }
+  /* Listens övre ikoner börjar under plus-knappen */
+  html body .sido-rals .sido-rals__halva--upp { margin-top: 128px; }
+}
+
+/* Sök och Ny i listen, finslipning: flex i stället för grid (textnoden "Ny" blev en egen rad i rutnätet och sköt ner
+   pluset), samma storlek och mjuka stil som listens andra runda knappar – Ny i bärnsten med en mjuk glans */
+@media (min-width: 1101px) {
+  html[data-sido-dold] body .topp .sok, html[data-sido-dold] body .topp > .knapp { display: flex; align-items: center; justify-content: center; letter-spacing: 0; text-indent: 0;
+    transition: background-color .2s ease, color .2s ease, box-shadow .2s ease, transform .16s var(--ease-out, ease); }
+  html[data-sido-dold] body .topp .sok svg, html[data-sido-dold] body .topp > .knapp svg { flex: none; margin: 0 !important; position: static; transform: none; }
+  html[data-sido-dold] body .topp .sok { background: rgb(var(--t-glas-rgb) / .9); box-shadow: inset 0 0 0 1px rgb(var(--t-koppar-rgb) / .28); color: var(--text-2, var(--t-text-2)); }
+  html[data-sido-dold] body .topp .sok svg { width: 16px; height: 16px; }
+  html[data-sido-dold] body .topp > .knapp { background: linear-gradient(160deg, var(--t-virke-2, #f6c68d), var(--t-accent, #e29a4a)); color: var(--t-pa-accent, #2a1a0b);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .45), inset 0 0 0 1px rgb(var(--t-accent-djup-rgb) / .18), 0 6px 14px -8px rgb(var(--t-accent-djup-rgb) / .6); }
+  html[data-sido-dold] body .topp > .knapp svg { width: 16px; height: 16px; stroke-width: 2.2; }
+  html[data-sido-dold] body .topp > .knapp:hover { filter: brightness(1.04); box-shadow: inset 0 1px 0 rgb(255 255 255 / .5), inset 0 0 0 1px rgb(var(--t-accent-djup-rgb) / .25), 0 8px 18px -8px rgb(var(--t-accent-djup-rgb) / .7); }
+}
+
+/* Listen som en helhet (2026-10-29): tre sorters knappar och inga fler –
+   1) sidikoner och sök: genomskinliga, glas vid hovring, ton när vald;
+   2) Ny: samma runda form med ljus bärnstenston (inte en hel orange platta);
+   3) menyknappen och chatten: glas med tunn ring.
+   Samma storlek (34 px), samma hovring (lyft 1 px) och samma tryck (krymper) på alla. Toppen tätare, och på låga
+   skärmar krymper ikonerna och avstånden så att inget hamnar under menyknappen. */
+@media (min-width: 1101px) {
+  html[data-sido-dold] body .topp .sok { background: transparent; box-shadow: none; color: var(--text-2, var(--t-text-2)); }
+  html[data-sido-dold] body .topp .sok:hover, html[data-sido-dold] body .topp .sok:focus-visible { background: rgb(var(--t-glas-rgb) / .95); color: var(--t-text); box-shadow: none; }
+  html[data-sido-dold] body .topp > .knapp { background: var(--t-accent-ljus, var(--virke-ljus)); color: var(--t-accent-djup, var(--virke-djup)); box-shadow: inset 0 0 0 1px rgb(var(--t-accent-rgb) / .35); filter: none; }
+  html[data-sido-dold] body .topp > .knapp:hover, html[data-sido-dold] body .topp > .knapp:focus-visible { background: var(--t-accent, #e29a4a); color: var(--t-pa-accent, #2a1a0b); box-shadow: 0 6px 14px -8px rgb(var(--t-accent-djup-rgb) / .6); filter: none; }
+  html[data-sido-dold] body .topp .sok, html[data-sido-dold] body .topp > .knapp, .sido-rals a, html[data-sido-dold] .ihg-knapp, html[data-sido-dold] body .topp__konto,
+  html[data-sido-dold] body .sido-kant .sido-knapp, .chf-ikon[data-i-docka] { transition: background-color .2s ease, color .2s ease, box-shadow .2s ease, transform .18s cubic-bezier(.32, .72, 0, 1); }
+  html[data-sido-dold] body .topp .sok:hover, html[data-sido-dold] body .topp > .knapp:hover, .sido-rals a:hover, html[data-sido-dold] .ihg-knapp:hover, html[data-sido-dold] body .topp__konto:hover { transform: translateY(-1px); }
+  html[data-sido-dold] body .topp .sok:active, html[data-sido-dold] body .topp > .knapp:active, .sido-rals a:active, html[data-sido-dold] .ihg-knapp:active, html[data-sido-dold] body .topp__konto:active { transform: scale(.92); }
+  /* Toppen: märket, sök och Ny tätare */
+  html body .sido-rals .sido-rals__halva--upp > a[data-vy="oversikt"] { top: -8px; width: 38px; height: 38px; margin-left: -19px; }
+  html body .sido-rals a[data-vy="oversikt"] .i { width: 24px; height: 24px; }
+  html[data-sido-dold] body .topp .sok { top: calc(var(--ram, 12px) + 50px); }
+  html[data-sido-dold] body .topp > .knapp { top: calc(var(--ram, 12px) + 88px); }
+  html body .sido-rals .sido-rals__halva--upp { margin-top: 116px; }
+}
+@media (min-width: 1101px) and (max-height: 820px) {
+  html[data-sido-dold] body .topp .sok, html[data-sido-dold] body .topp > .knapp { width: 30px; height: 30px; left: calc(var(--ram, 12px) / 2 + 11px); }
+  html[data-sido-dold] body .topp .sok { top: calc(var(--ram, 12px) + 46px); }
+  html[data-sido-dold] body .topp > .knapp { top: calc(var(--ram, 12px) + 80px); }
+  html body .sido-rals .sido-rals__halva--upp { margin-top: 104px; }
+  html body .sido-rals .sido-rals__halva { gap: 2px; }
+}
+@media (min-width: 1101px) and (max-height: 720px) {
+  .sido-rals a, html body .sido-rals .sido-rals__halva > a { width: 28px; height: 28px; }
+  .sido-rals .i { width: 15px; height: 15px; }
+  html body .sido-rals .sido-rals__halva { gap: 0; }
+  html body .sido-rals .sido-rals__delare { margin: 2px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-sido-dold] body .topp .sok:hover, html[data-sido-dold] body .topp > .knapp:hover, .sido-rals a:hover, html[data-sido-dold] .ihg-knapp:hover, html[data-sido-dold] body .topp__konto:hover { transform: none; }
+}
+
+/* Låga skärmar: den övre halvan har fler sidor än den nedre, så den får mer höjd (1,1 mot 0,9) och menyknappen
+   flyttar med till mitten av mellanraden (55 % av kanten). Ikonerna krymper stegvis i stället för att gömmas. */
+@media (min-width: 1101px) and (max-height: 760px) {
+  html body .sido-rals, html body .sido-rals:not(:has(.sido-rals__halva > a:nth-of-type(6))) { grid-template-rows: minmax(0, 1.1fr) 44px minmax(0, .9fr); }
+  html[data-sido-dold] body .sido-kant .sido-knapp { top: calc(55% - 4px); }
+  .sido-rals a, html body .sido-rals .sido-rals__halva > a { width: 26px; height: 26px; }
+  .sido-rals .i { width: 15px; height: 15px; }
+  html body .sido-rals .sido-rals__halva { gap: 0; }
+  html body .sido-rals .sido-rals__delare { margin: 2px 0; }
+  html[data-sido-dold] body .topp .sok, html[data-sido-dold] body .topp > .knapp { width: 28px; height: 28px; left: calc(var(--ram, 12px) / 2 + 12px); }
+  html[data-sido-dold] body .topp .sok { top: calc(var(--ram, 12px) + 42px); }
+  html[data-sido-dold] body .topp > .knapp { top: calc(var(--ram, 12px) + 74px); }
+  html body .sido-rals .sido-rals__halva--upp { margin-top: 94px; }
+  html body .sido-rals .sido-rals__halva--upp > a[data-vy="oversikt"] { width: 34px; height: 34px; margin-left: -17px; top: -10px; }
+  html body .sido-rals a[data-vy="oversikt"] .i { width: 22px; height: 22px; }
+}
+@media (min-width: 1101px) and (max-height: 700px) {
+  .sido-rals a, html body .sido-rals .sido-rals__halva > a { width: 24px; height: 24px; }
+  .sido-rals .i { width: 14px; height: 14px; }
+  html body .sido-rals .sido-rals__delare { margin: 1px 0; }
+  html[data-sido-dold] .ihg-knapp { width: 28px; height: 28px; margin-left: 4px; bottom: calc(var(--ram, 12px) + 16px + 36px); }
+  html[data-sido-dold] body .topp__konto { width: 30px; height: 30px; left: calc(var(--ram, 12px) / 2 + 11px); }
+  html[data-sido-dold] body .topp__konto .avatar { width: 26px; height: 26px; font-size: .55rem; }
+  html[data-sido-dold] body .sido-rals .sido-rals__halva--ner { margin-bottom: 72px; }
+}
+
+/* Menyknappen på kanten (2026-10-29): samma lugna glasstil i alla lägen – inga gamla orange glöd- och prickeffekter vid
+   hovring, fokus eller klick; pilen syns alltid och står still */
+@media (min-width: 1101px) {
+  html body .sido-kant .sido-knapp::before, html body .sido-kant .sido-knapp::after { display: none !important; content: none !important; }
+  html body .sido-kant .sido-knapp:hover, html body .sido-kant .sido-knapp:focus-visible, html body .sido-kant .sido-knapp:active {
+    background: rgb(var(--t-glas-rgb)) !important; color: var(--t-accent-djup) !important; filter: none !important;
+    box-shadow: inset 0 0 0 1px rgb(var(--t-accent-rgb) / .55), 0 6px 14px -10px rgb(var(--t-accent-djup-rgb) / .5) !important; }
+  html body .sido-kant .sido-knapp:focus-visible { outline: 2px solid var(--t-fokus); outline-offset: 2px; }
+  html body .sido-kant .sido-knapp:active { transform: scale(.94); }
+  html body .sido-kant .sido-knapp svg { opacity: 1 !important; visibility: visible !important; width: 16px; height: 16px; animation: none !important; translate: none !important; }
+}
+
+/* Alla layoutlägen (2026-10-29): samma överkant som menyn – den tomma toppraden tar ingen höjd när menyn är infälld
+   (även i Normal och Minimal, där layout.css annars gav den en egen höjd), och innehållet börjar i menyns höjd */
+@media (min-width: 1101px) {
+  html[data-layout][data-sido-dold] body .topp { height: 0; min-height: 0; margin: 0; padding: 0; }
+  html[data-layout="minimal"] body main.vy#vy { padding-top: 12px; }
+}
+
+/* Runda ikonknappar (.ch-ruta) i hela CRM:et (2026-10-29): plus, pil, kryss och liknande – samma rena form överallt
+   i alla teman: mjuk ton i stället för tjock vit ring, en tunn kant, ikonen exakt i mitten (flex), lugn hovring och
+   tryck. Röda "ta bort"-knappar behåller sin färg. */
+html body .ch-ruta:not(.lp-saker):not([data-saker]) {
+  display: inline-flex !important; align-items: center; justify-content: center; flex: none;
+  width: 38px; height: 38px; min-width: 38px; padding: 0 !important; border: 0 !important; border-radius: 50% !important;
+  background: color-mix(in srgb, var(--t-text) 6%, transparent) !important; color: var(--text-2, var(--t-text-2)) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--t-text) 11%, transparent) !important; outline: 0;
+  line-height: 0; font-size: 0; transition: background-color .2s ease, color .2s ease, box-shadow .2s ease, transform .16s cubic-bezier(.32, .72, 0, 1); }
+html body .ch-ruta:not(.lp-saker):not([data-saker]):hover, html body .ch-ruta:not(.lp-saker):not([data-saker])[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--t-accent) 18%, transparent) !important; color: var(--t-accent-text, var(--t-accent-djup)) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--t-accent) 45%, transparent) !important; }
+html body .ch-ruta:not(.lp-saker):not([data-saker]):focus-visible { outline: 2px solid var(--t-fokus); outline-offset: 2px; }
+html body .ch-ruta:active { transform: scale(.94); }
+html body .ch-ruta > svg, html body .ch-ruta > .i, html body .ch-ruta > .emo-ik { flex: none; width: 17px !important; height: 17px !important; margin: 0 !important; position: static; translate: none; transform: none; }
+html[data-layout="minimal"] body .ch-ruta:not(.lp-saker):not([data-saker]) { width: 32px; height: 32px; min-width: 32px; }
+@media (max-width: 900px) { html body .ch-ruta:not(.lp-saker):not([data-saker]) { width: 36px; height: 36px; min-width: 36px; } }
+
+/* Infälld meny (2026-10-29): menyknappen flyttar upp direkt under Ny (pluset) i samma bärnstenston, med en lugn,
+   andande glöd; chattbubblan dockar under den. Listans sidor följer sedan uppifrån i en följd (ingen lucka i mitten). */
+@media (min-width: 1101px) {
+  html[data-sido-dold] body .sido-kant .sido-knapp, html[data-sido-dold] body .sido-kant .sido-knapp:hover, html[data-sido-dold] body .sido-kant .sido-knapp:focus-visible {
+    top: 145px !important; width: 34px; height: 34px; margin: -17px 0 0 -17px;
+    background: var(--t-accent-ljus, var(--virke-ljus)) !important; color: var(--t-accent-djup, var(--virke-djup)) !important;
+    box-shadow: inset 0 0 0 1px rgb(var(--t-accent-rgb) / .35), 0 0 0 0 rgb(var(--t-accent-rgb) / 0) !important;
+    animation: knapp-gloed 3.6s ease-in-out infinite; }
+  html[data-sido-dold] body .sido-kant .sido-knapp:hover, html[data-sido-dold] body .sido-kant .sido-knapp:focus-visible {
+    background: var(--t-accent, #e29a4a) !important; color: var(--t-pa-accent, #2a1a0b) !important; animation: none;
+    box-shadow: 0 0 0 4px rgb(var(--t-accent-rgb) / .14), 0 6px 16px -8px rgb(var(--t-accent-djup-rgb) / .6) !important; }
+  html.sido-glider body .sido-kant .sido-knapp { animation: none; }
+  /* Listan: övre delen börjar under knappen (och chatten när den är dockad), nedre delen följer direkt efter */
+  html[data-sido-dold] body .sido-rals, html[data-sido-dold] body .sido-rals:not(:has(.sido-rals__halva > a:nth-of-type(6))) { grid-template-rows: auto 6px minmax(0, 1fr) !important; }
+  html[data-sido-dold] body .sido-rals .sido-rals__halva--upp { margin-top: 152px !important; }
+  html[data-sido-dold] body:has(.chf-ikon) .sido-rals .sido-rals__halva--upp { margin-top: 194px !important; }
+  html[data-sido-dold] body .sido-rals .sido-rals__halva--upp > :first-child, html[data-sido-dold] body .sido-rals .sido-rals__halva--upp > a[data-vy="oversikt"] + * { margin-top: 0 !important; }
+  html[data-sido-dold] body .sido-rals .sido-rals__halva--ner, html[data-sido-dold] body:has(.chf-ikon, .chf-dock) .sido-rals .sido-rals__halva--ner { padding-top: 0 !important; }
+}
+@media (min-width: 1101px) and (max-height: 760px) {
+  html[data-sido-dold] body .sido-kant .sido-knapp, html[data-sido-dold] body .sido-kant .sido-knapp:hover, html[data-sido-dold] body .sido-kant .sido-knapp:focus-visible { top: 122px !important; width: 28px; height: 28px; margin: -14px 0 0 -14px; }
+  html[data-sido-dold] body .sido-rals .sido-rals__halva--upp { margin-top: 126px !important; }
+  html[data-sido-dold] body:has(.chf-ikon) .sido-rals .sido-rals__halva--upp { margin-top: 166px !important; }
+}
+@keyframes knapp-gloed { 0%, 100% { box-shadow: inset 0 0 0 1px rgb(var(--t-accent-rgb) / .35), 0 0 0 0 rgb(var(--t-accent-rgb) / 0); }
+  50% { box-shadow: inset 0 0 0 1px rgb(var(--t-accent-rgb) / .5), 0 0 0 4px rgb(var(--t-accent-rgb) / .1), 0 0 14px rgb(var(--t-accent-rgb) / .28); } }
+@media (prefers-reduced-motion: reduce) { html[data-sido-dold] body .sido-kant .sido-knapp { animation: none; } }
+
+/* ===== Guiden omgjord (2026-11-01) =====================================================
+   Glas som i resten av CRM:et och färger bara från --t-*. Hålet, ramen och rutan flyttas med
+   transform och glider mellan stegen (guide.js). Inget följer musen. Slöjan bygger på
+   --t-skugga-rgb, som är mörk i alla teman. */
+.ihg-hal { left: 0; top: 0; transform-origin: 0 0; box-shadow: 0 0 0 160vmax rgb(var(--t-skugga-rgb) / .5); transition: opacity .3s ease; }
+.ihg--flytt .ihg-hal, .ihg--flytt .ihg-ring { transition: opacity .3s ease; }
+.ihg-ring { left: 0; top: 0; transform-origin: 0 0; box-shadow: 0 0 0 1.5px var(--t-accent), 0 0 0 5px rgb(var(--t-accent-rgb) / .2); transition: opacity .3s ease; }
+.ihg-ring::before, .ihg-ring::after { display: none; }
+.ihg-ring--klicka { box-shadow: 0 0 0 2px var(--t-accent), 0 0 0 6px rgb(var(--t-accent-rgb) / .24); }
+.ihg-ring--klicka::before { display: block; animation: ihg-andas 2.4s ease-in-out infinite; box-shadow: 0 0 0 7px rgb(var(--t-accent-rgb) / .22); }
+@keyframes ihg-andas { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+.ihg-skylt.syns { animation: none; }
+
+.ihg-bubbla { left: 0; top: 0; width: min(348px, calc(100vw - 24px)); padding: 15px 16px 13px; border-radius: calc(22px * var(--t-radie-k, 1));
+  background: linear-gradient(165deg, rgb(var(--t-glas-rgb) / .95), rgb(var(--t-glas-rgb) / .88));
+  -webkit-backdrop-filter: blur(22px) saturate(170%); backdrop-filter: blur(22px) saturate(170%);
+  box-shadow: inset 0 0 0 1px rgb(var(--t-glans-rgb) / .3), inset 0 1px 0 rgb(var(--t-glans-rgb) / .5), 0 28px 64px -30px rgb(var(--t-skugga-rgb) / .85);
+  color: var(--t-text); opacity: 0; transform: translate3d(var(--x, 0), var(--y, 0), 0) scale(.98); transform-origin: 50% 50%;
+  transition: opacity .24s ease, transform .52s cubic-bezier(.22, 1, .36, 1); will-change: transform; }
+.ihg-bubbla.syns { opacity: 1; transform: translate3d(var(--x, 0), var(--y, 0), 0); }
+.ihg--flytt .ihg-bubbla.syns { transition: opacity .24s ease, transform .52s cubic-bezier(.22, 1, .36, 1); }
+.ihg-bubbla--direkt, .ihg--flytt .ihg-bubbla--direkt.syns { transition: opacity .24s ease; }
+.ihg-bubbla--mitt { width: min(400px, calc(100vw - 24px)); padding: 20px 20px 15px; }
+.ihg-bubbla--mitt h3 { font-size: 1.25rem; }
+.ihg-bubbla--ny .ihg-bubbla__inne { animation: ihg-in .32s ease both; }
+@keyframes ihg-in { from { opacity: 0; } to { opacity: 1; } }
+.ihg-bubbla--laddar .ihg-bubbla__inne { opacity: .5; transition: opacity .2s ease; }
+.ihg-pil { display: none !important; }
+.ihg-tur { font-weight: 600; font-size: .75rem; letter-spacing: 0; text-transform: none; color: var(--t-text-2, var(--text-2)); }
+.ihg-raknare { background: none; padding: 0; color: var(--t-text-2, var(--text-2)); font-weight: 500; font-size: .75rem; }
+.ihg-prova { flex: 1; min-width: 0; color: var(--t-accent-text); font: 600 .75rem/1.2 var(--ihg-rubrik); }
+.ihg-bubbla h3 { font-size: 1.0625rem; margin-bottom: 4px; }
+.ihg-text { font-size: .875rem; line-height: 1.5; color: var(--t-text-2, var(--text-2)); }
+.ihg-text b { color: var(--t-text); }
+.ihg-gor { margin-top: 10px; padding: 9px 11px; border-radius: calc(12px * var(--t-radie-k, 1)); background: rgb(var(--t-accent-rgb) / .16); color: var(--t-accent-text-djup); transition: background-color .25s ease, color .25s ease; }
+.ihg-gor--klar { background: rgb(var(--t-gron-rgb) / .16); color: var(--t-gron-text); }
+.ihg-framsteg { height: 3px; margin: 12px 0 10px; }
+.ihg-framsteg i { background: var(--t-accent); }
+.ihg-k--mork, .ihg-k--mork:hover { background: linear-gradient(170deg, var(--t-knapp-topp), var(--t-knapp-bas)); color: var(--t-pa-accent); }
+.ihg-k--mork:hover { filter: brightness(1.08); }
+.ihg-k--kant { box-shadow: inset 0 0 0 1px rgb(var(--t-blaeck-rgb) / .16); color: var(--t-text); }
+.ihg-k--svag { color: var(--t-text-2, var(--text-2)); }
+.ihg-tips { color: var(--t-text-2, var(--text-2)); font-size: .75rem; text-align: left; }
+.ihg-klar-ikon { width: 44px; height: 44px; margin-bottom: 10px; border-radius: 50%; background: rgb(var(--t-gron-rgb) / .18); box-shadow: none; }
+.ihg-klar-ikon svg { width: 22px; height: 22px; stroke: var(--t-gron-text); }
+.ihg-letar { color: var(--t-text-2, var(--text-2)); }
+
+/* Startsidan Lär dig CRM:et */
+.ihg-meny { background: linear-gradient(165deg, rgb(var(--t-glas-rgb) / .96), rgb(var(--t-glas-rgb) / .9)); -webkit-backdrop-filter: blur(26px) saturate(170%); backdrop-filter: blur(26px) saturate(170%);
+  box-shadow: inset 0 0 0 1px rgb(var(--t-glans-rgb) / .28), inset 0 1px 0 rgb(var(--t-glans-rgb) / .5), 0 40px 90px -40px rgb(var(--t-skugga-rgb) / .85); color: var(--t-text); }
+.ihg-meny__topp { padding: 18px 18px 12px; background: none; color: var(--t-text); }
+.ihg-meny__topp h2 { font-size: 1.25rem; }
+.ihg-meny__topp p { margin-top: 3px; color: var(--t-text-2, var(--text-2)); }
+.ihg-meny__topp .ihg-x { top: 12px; right: 12px; color: var(--t-text-2, var(--text-2)); }
+.ihg-meny__topp .ihg-x:hover { background: rgb(var(--t-blaeck-rgb) / .07); color: var(--t-text); }
+.ihg-meny__framsteg { margin-top: 12px; }
+.ihg-meny__framsteg span { height: 4px; background: rgb(var(--t-blaeck-rgb) / .09); }
+.ihg-meny__framsteg span i { width: 100%; transform: scaleX(var(--a, 0)); transform-origin: 0 50%; background: var(--t-accent); transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+.ihg-meny__framsteg b { color: var(--t-text-2, var(--text-2)); font-weight: 500; }
+.ihg-meny__kropp { padding: 4px 10px 12px; }
+.ihg-meny .ihg-har { margin: 0 0 8px; padding: 10px 12px; border-radius: calc(16px * var(--t-radie-k, 1)); background: var(--t-accent-djup); color: var(--t-pa-kol-vit); box-shadow: none; }
+.ihg-har__ikon { width: 34px; height: 34px; border-radius: 50%; background: rgb(255 255 255 / .16); }
+.ihg-har__ikon svg { stroke: currentColor; fill: currentColor; width: 16px; height: 16px; }
+.ihg-har small { opacity: .85; }
+.ihg-sidan { display: flex; align-items: center; gap: 10px; width: 100%; margin: 0 0 8px; padding: 9px 12px; border: 0; border-radius: calc(14px * var(--t-radie-k, 1)); background: rgb(var(--t-blaeck-rgb) / .045); color: var(--t-text-2, var(--text-2)); font: 500 .8125rem/1.3 var(--ihg-sans); text-align: left; cursor: pointer; transition: background-color .18s ease; }
+.ihg-sidan:hover { background: rgb(var(--t-blaeck-rgb) / .08); }
+.ihg-sidan b { color: var(--t-text); font-weight: 600; }
+.ihg-sidan svg { flex: none; width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ihg-kurs { border-radius: calc(16px * var(--t-radie-k, 1)); transition: background-color .18s ease; }
+.ihg-kurs[open] { background: rgb(var(--t-blaeck-rgb) / .03); }
+.ihg-kurs summary { display: flex; align-items: center; gap: 11px; padding: 9px 8px; border-radius: inherit; cursor: pointer; list-style: none; }
+.ihg-kurs summary::-webkit-details-marker { display: none; }
+.ihg-kurs summary:hover { background: rgb(var(--t-blaeck-rgb) / .045); }
+.ihg-kurs summary:focus-visible { outline: 2px solid var(--t-fokus); outline-offset: -2px; }
+.ihg-kurs__ikon { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgb(var(--t-accent-rgb) / .15); color: var(--t-accent-text); }
+.ihg-kurs__ikon svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ihg-kurs__text { flex: 1; min-width: 0; }
+.ihg-kurs__text b { display: block; font: 600 .875rem/1.25 var(--ihg-rubrik); }
+.ihg-kurs__text small { display: block; margin-top: 1px; color: var(--t-text-2, var(--text-2)); font-size: .75rem; line-height: 1.3; }
+.ihg-kurs__antal { flex: none; color: var(--t-text-2, var(--text-2)); font: 500 .75rem/1 var(--ihg-sans); font-variant-numeric: tabular-nums; }
+.ihg-kurs__pil { flex: none; display: grid; width: 16px; color: var(--t-text-2, var(--text-2)); transition: transform .24s ease; }
+.ihg-kurs__pil svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ihg-kurs[open] .ihg-kurs__pil { transform: rotate(180deg); }
+.ihg-kurs__turer { padding: 0 4px 6px; }
+.ihg-rad { padding: 7px 8px; gap: 10px; }
+.ihg-rad:hover, .ihg-rad:focus-visible { background: rgb(var(--t-blaeck-rgb) / .05); box-shadow: none; }
+.ihg-rad:focus-visible { outline: 2px solid var(--t-fokus); outline-offset: -2px; }
+.ihg-rad__ikon { width: 28px; height: 28px; border-radius: 50%; background: none; box-shadow: inset 0 0 0 1px rgb(var(--t-blaeck-rgb) / .14); }
+.ihg-rad__ikon svg { width: 14px; height: 14px; stroke: var(--t-text-2, var(--text-2)); }
+.ihg-rad--klar .ihg-rad__ikon { background: rgb(var(--t-gron-rgb) / .18); }
+.ihg-rad--klar .ihg-rad__ikon svg { stroke: var(--t-gron-text); }
+.ihg-rad__text small { color: var(--t-text-2, var(--text-2)); }
+.ihg-rad__tid { color: var(--t-text-2, var(--text-2)); font-weight: 500; }
+.ihg-meny__fot { background: none; border-top-color: rgb(var(--t-blaeck-rgb) / .08); padding: 8px 12px 10px; }
+.ihg-meny__fot a, .ihg-meny__fot button { min-height: 30px; font-weight: 500; color: var(--t-text-2, var(--text-2)); }
+.ihg-meny__fot a:hover, .ihg-meny__fot button:hover { background: rgb(var(--t-blaeck-rgb) / .06); color: var(--t-text); }
+.ihg-meny__las { background: rgb(var(--t-accent-rgb) / .12); color: var(--t-text); }
+.ihg-hej { background: linear-gradient(165deg, rgb(var(--t-glas-rgb) / .96), rgb(var(--t-glas-rgb) / .9)); -webkit-backdrop-filter: blur(22px) saturate(170%); backdrop-filter: blur(22px) saturate(170%); box-shadow: inset 0 0 0 1px rgb(var(--t-glans-rgb) / .28), 0 30px 70px -30px rgb(var(--t-skugga-rgb) / .85); color: var(--t-text); }
+
+@media (prefers-reduced-transparency: reduce) {
+  .ihg-bubbla, .ihg-meny, .ihg-hej { background: var(--t-yta); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ihg-bubbla, .ihg-bubbla.syns, .ihg--flytt .ihg-bubbla.syns { transition: opacity .15s linear; }
+  .ihg-ring--klicka::before { animation: none; opacity: 1; }
+  .ihg-bubbla--ny .ihg-bubbla__inne { animation: none; }
+  .ihg-kurs__pil, .ihg-meny__framsteg span i { transition: none; }
+}
+
+/* Guideknappen är en öppen bok i menyikonernas linjestil, i alla lägen. Den ärver färgen och därmed hovringen. */
+.ihg-knapp__ikon { display: grid; place-items: center; }
+.ihg-knapp__ikon::before, .ihg-knapp__ikon::after { content: none !important; display: none !important; }
+.ihg-knapp__bok { position: relative; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+@media (min-width: 1101px) { html:not([data-sido-dold]) .ihg-knapp__bok { width: 16px; height: 16px; } }
+
+/* Lär dig CRM:et, omgjord: jämn marginal, glaskort, ring med procent och kurser som kort.
+   Knappen Nästa har samma varma accent som CRM:ets huvudknappar. Rörelser: bara transform och opacity. */
+.ihg-meny, .ihg-meny *, .ihg-meny *::before, .ihg-meny *::after { box-sizing: border-box; }
+.ihg-meny { width: min(432px, calc(100vw - 24px)); max-height: min(760px, calc(100dvh - 40px)); perspective: 1200px; }
+.ihg-meny.syns { animation: ihg-panel-in .42s cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes ihg-panel-in { from { opacity: 0; transform: translateX(-14px) scale(.97); } }
+.ihg-meny__topp { display: flex; align-items: center; gap: 10px; padding: 12px 44px 8px 14px; }
+.ihg-figur { position: relative; flex: none; width: 64px; height: 64px; }
+.ihg-figur img { position: absolute; inset: 0; width: 64px; height: 64px; animation: ihg-figur-in .5s cubic-bezier(.3, 1.4, .5, 1) both; }
+@keyframes ihg-figur-in { from { opacity: 0; transform: translateY(8px) scale(.9); } }
+.ihg-meny--utan .ihg-figur { display: none; }
+.ihg-meny__rubrik { min-width: 0; }
+.ihg-meny__topp h2 { font-size: 1.1875rem; }
+.ihg-meny__topp p { font-size: .8125rem; }
+.ihg-meny__kropp { display: grid; align-content: start; gap: 8px; padding: 4px 14px 14px; perspective: 1000px; }
+.ihg-meny__kropp > * { animation: ihg-kort-in .38s cubic-bezier(.22, 1, .36, 1) both; }
+.ihg-meny__kropp > :nth-child(2) { animation-delay: .04s; } .ihg-meny__kropp > :nth-child(3) { animation-delay: .08s; } .ihg-meny__kropp > :nth-child(4) { animation-delay: .12s; } .ihg-meny__kropp > :nth-child(n + 5) { animation-delay: .16s; }
+@keyframes ihg-kort-in { from { opacity: 0; transform: translateY(8px); } }
+
+.ihg-lage { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: calc(16px * var(--t-radie-k, 1)); background: rgb(var(--t-glas-rgb) / .5); box-shadow: inset 0 0 0 1px rgb(var(--t-glans-rgb) / .22), 0 10px 22px -18px rgb(var(--t-skugga-rgb) / .6); }
+.ihg-ring-tal { position: relative; flex: none; display: grid; place-items: center; width: 50px; height: 50px; }
+.ihg-ring-tal svg { position: absolute; inset: 0; transform: rotate(-90deg); animation: ihg-ring-in .7s cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes ihg-ring-in { from { opacity: 0; transform: rotate(-170deg) scale(.9); } }
+.ihg-ring-tal circle { fill: none; stroke-width: 4.5; stroke: rgb(var(--t-blaeck-rgb) / .1); }
+.ihg-ring-tal circle:last-child { stroke: var(--t-accent); stroke-linecap: round; }
+.ihg-ring-tal b { font: 600 .75rem/1 var(--ihg-rubrik); font-variant-numeric: tabular-nums; }
+.ihg-lage__text { min-width: 0; }
+.ihg-lage__text b { display: block; font: 600 .9375rem/1.25 var(--ihg-rubrik); }
+.ihg-lage__text small { display: block; margin-top: 2px; color: var(--t-text-2); font-size: .75rem; line-height: 1.3; }
+
+.ihg-meny .ihg-har { width: 100%; margin: 0; padding: 10px 12px; border-radius: calc(16px * var(--t-radie-k, 1)); background: linear-gradient(170deg, var(--t-knapp-topp), var(--t-knapp-bas)); color: var(--t-pa-accent); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 12px 24px -16px rgb(var(--t-accent-djup-rgb) / .8); transition: transform .22s cubic-bezier(.3, 1.4, .5, 1); }
+.ihg-meny .ihg-har:hover { transform: translateY(-1px); filter: none; }
+.ihg-meny .ihg-har:active { transform: scale(.985); }
+.ihg-meny .ihg-har:focus-visible { outline: 2px solid var(--t-fokus); outline-offset: 2px; }
+.ihg-har__ikon { background: rgb(var(--t-glas-rgb) / .55); }
+.ihg-har small { opacity: .8; }
+.ihg-sidan { margin: 0; padding: 8px 12px; border-radius: calc(14px * var(--t-radie-k, 1)); background: rgb(var(--t-glas-rgb) / .4); box-shadow: inset 0 0 0 1px rgb(var(--t-glans-rgb) / .18); color: var(--t-text); }
+.ihg-sidan:hover { background: rgb(var(--t-glas-rgb) / .7); }
+.ihg-sidan small { display: block; color: var(--t-text-2); font-size: .6875rem; line-height: 1.2; }
+.ihg-sidan b { display: block; font-size: .8125rem; line-height: 1.3; }
+.ihg-sidan:focus-visible { outline: 2px solid var(--t-fokus); outline-offset: 1px; }
+.ihg-meny__las { margin: 0; }
+.ihg-sok { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border-radius: 999px; background: rgb(var(--t-blaeck-rgb) / .05); color: var(--t-text-2); }
+.ihg-sok:focus-within { box-shadow: inset 0 0 0 1.5px var(--t-fokus); }
+.ihg-sok svg { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; }
+.ihg-sok input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; color: var(--t-text); font: 400 .875rem/1 var(--ihg-sans); outline: none; }
+.ihg-sok input::placeholder { color: var(--t-text-2); opacity: 1; }
+.ihg-kurser { display: grid; gap: 6px; }
+
+.ihg-kurs { border-radius: calc(16px * var(--t-radie-k, 1)); background: rgb(var(--t-glas-rgb) / .42); box-shadow: inset 0 0 0 1px rgb(var(--t-glans-rgb) / .18); transform-style: preserve-3d; animation: ihg-kurs-in .4s cubic-bezier(.22, 1, .36, 1) both; animation-delay: calc(var(--n, 0) * 35ms + .1s); transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
+@keyframes ihg-kurs-in { from { opacity: 0; transform: translateY(10px) rotateX(-10deg); } }
+.ihg-kurs[open] { background: rgb(var(--t-glas-rgb) / .68); box-shadow: inset 0 0 0 1px rgb(var(--t-accent-rgb) / .28), inset 0 1px 0 rgb(var(--t-glans-rgb) / .5), 0 18px 34px -24px rgb(var(--t-skugga-rgb) / .75); transform: translateZ(12px); }
+.ihg-kurs summary { padding: 9px 10px; }
+.ihg-kurs summary:hover { background: none; }
+.ihg-kurs__ikon { align-self: flex-start; }
+.ihg-kurs--klar .ihg-kurs__ikon { background: rgb(var(--t-gron-rgb) / .18); color: var(--t-gron-text); }
+.ihg-kurs__meta { display: flex; align-items: center; gap: 6px; margin-top: 4px; color: var(--t-text-2); font: 500 .6875rem/1.2 var(--ihg-sans); font-variant-numeric: tabular-nums; }
+.ihg-status { padding: 2px 7px; border-radius: 999px; background: rgb(var(--t-blaeck-rgb) / .06); font-style: normal; font-weight: 600; color: var(--t-text-2); }
+.ihg-kurs--nasta .ihg-status { background: rgb(var(--t-accent-rgb) / .2); color: var(--t-accent-text-djup); }
+.ihg-kurs--klar .ihg-status { background: rgb(var(--t-gron-rgb) / .16); color: var(--t-gron-text); }
+.ihg-kurs__turer { display: grid; gap: 2px; padding: 0 6px 6px; }
+.ihg-rad { width: 100%; border-radius: calc(12px * var(--t-radie-k, 1)); animation: ihg-rad-in .3s ease both; animation-delay: calc(var(--n, 0) * 30ms); }
+@keyframes ihg-rad-in { from { opacity: 0; transform: translateY(5px); } }
+.ihg-rad--nasta .ihg-rad__ikon { background: rgb(var(--t-accent-rgb) / .2); box-shadow: none; }
+.ihg-rad--nasta .ihg-rad__ikon svg { stroke: var(--t-accent-text-djup); fill: var(--t-accent-text-djup); }
+.ihg-rad--nasta .ihg-rad__tid { color: var(--t-accent-text-djup); font-weight: 600; }
+.ihg-rad--klar .ihg-rad__tid { color: var(--t-gron-text); font-weight: 600; }
+.ihg-rad--ny .ihg-rad__ikon svg { animation: ihg-bock .5s cubic-bezier(.3, 1.6, .5, 1) .25s both; }
+@keyframes ihg-bock { from { opacity: 0; transform: scale(.3) rotate(-20deg); } }
+.ihg-tomt { padding: 14px 8px; text-align: center; color: var(--t-text-2); font-size: .8125rem; }
+.ihg-tomt p { margin: 0 0 8px; }
+.ihg-tomt svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ihg-meny__fot { align-items: center; padding: 8px 14px 10px; }
+.ihg-meny__fot .ihg-fraga { background: rgb(var(--t-accent-rgb) / .16); box-shadow: none; color: var(--t-accent-text-djup); font-weight: 600; }
+.ihg-meny__fot .ihg-fraga:hover { background: rgb(var(--t-accent-rgb) / .28); color: var(--t-accent-text-djup); }
+.ihg-meny__fot .ihg-hoger { padding: 0; width: 30px; justify-content: center; }
+
+/* Bocken poppar in när en tur blir klar, och när en hel kurs är klar flyger små gnistor ut */
+.ihg-klar-ikon { position: relative; animation: ihg-bock .5s cubic-bezier(.3, 1.6, .5, 1) both; }
+.ihg-klar-ikon i { display: none; }
+.ihg-bubbla--firar .ihg-klar-ikon i { display: block; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: var(--t-accent); opacity: 0; animation: ihg-gnista .8s ease-out .15s both; }
+.ihg-bubbla--firar .ihg-klar-ikon i:nth-of-type(2n) { background: var(--t-gron); }
+.ihg-klar-ikon i:nth-of-type(1) { --a: 0deg; } .ihg-klar-ikon i:nth-of-type(2) { --a: 60deg; } .ihg-klar-ikon i:nth-of-type(3) { --a: 120deg; } .ihg-klar-ikon i:nth-of-type(4) { --a: 180deg; } .ihg-klar-ikon i:nth-of-type(5) { --a: 240deg; } .ihg-klar-ikon i:nth-of-type(6) { --a: 300deg; }
+@keyframes ihg-gnista { 0% { opacity: 1; transform: rotate(var(--a)) translateY(-16px) scale(1); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(-44px) scale(.4); } }
+
+@media (min-width: 1101px) and (max-height: 760px) { .ihg-meny { max-height: calc(100dvh - 24px); } }
+@media (max-width: 640px) {
+  .ihg-meny, [data-sido-dold] .ihg-meny { width: auto; max-height: calc(100dvh - 16px); }
+  .ihg-sok input { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ihg-meny.syns, .ihg-figur img, .ihg-meny__kropp > *, .ihg-kurs, .ihg-rad, .ihg-ring-tal svg, .ihg-klar-ikon, .ihg-rad--ny .ihg-rad__ikon svg { animation: none; }
+  .ihg-ring-tal svg { transform: rotate(-90deg); }
+  .ihg-kurs[open] { transform: none; }
+  .ihg-bubbla--firar .ihg-klar-ikon i { display: none; }
+  .ihg-meny .ihg-har { transition: none; }
+}
+.ihg-knapp .ihg-knapp__ikon { padding: 0 !important; }
+
+/* Vägvisning: i formulär får man klicka överallt, rullgardiner och kalendrar öppnas utanför hålet */
+.ihg--fritt .ihg-sparr { pointer-events: none; }
